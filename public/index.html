@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111318">
+  <title>House Edit Studio · 로컬 이미지 워크스페이스</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/analysis.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a href="#editor" class="brand" aria-label="House Edit Studio"><span class="brand-mark" data-icon="home" aria-hidden="true"></span><span>House <b>Edit Studio</b></span></a>
+    <div class="workspace-label">PERSONAL WORKSPACE <span>LOCAL</span></div>
+    <nav aria-label="주 메뉴">
+      <button class="nav-item active" data-page="editor" title="이미지 편집"><span data-icon="sliders"></span>이미지 편집<span class="nav-shortcut">01</span></button>
+      <button class="nav-item" data-page="history" title="실행 히스토리"><span data-icon="history"></span>실행 히스토리<span class="nav-count" id="history-count">0</span></button>
+      <button class="nav-item" data-page="analysis" title="이미지 분석"><span data-icon="search"></span>이미지 분석<span class="nav-shortcut">AI</span></button>
+      <button class="nav-item" data-page="analysis-history" title="분석 히스토리"><span data-icon="history"></span>분석 히스토리<span class="nav-count" id="analysis-history-count">0</span></button>
+      <div class="nav-separator" role="separator"></div>
+      <button class="nav-item" data-page="models" title="모델 라이브러리"><span data-icon="layers"></span>모델 라이브러리<span class="nav-shortcut">02</span></button>
+      <div class="nav-separator" role="separator"></div>
+    </nav>
+    <div class="sidebar-note"><span class="small-label">YOUR IDEAS, REIMAGINED.</span><p>이미지에 새로운 방향을.<br>원하는 변화를 이야기하세요.</p><div class="orbit-art" aria-hidden="true"><i></i><i></i><i></i><span>✳</span></div></div>
+    <section class="resource-section" aria-label="리소스 모니터"><div class="section-line"><h2>리소스 모니터</h2><span><i class="live-dot"></i> LIVE · 2초</span></div><div class="engine-controls"><div class="engine-mode-row"><select id="engine-mode" aria-label="모델 실행 모드"><option value="normal">일반 모드</option><option value="standby">스탠바이 모드</option></select><button type="button" id="engine-mode-compact" aria-label="모델 실행 모드 전환">일반</button><span id="engine-status" role="status">미로드</span></div><div id="engine-model-name" class="engine-model-name"></div><div class="engine-buttons"><button type="button" class="button secondary small" id="engine-load" title="선택한 모델 미리 로드"><span>모델 로드</span></button><button type="button" class="button secondary small" id="engine-stop" title="로드한 모델 중지 및 메모리 해제"><span>모델 중지</span></button></div><p id="engine-mode-hint"></p></div><div class="resource-grid" id="resource-grid"></div><div class="resource-caption" id="resource-caption">시스템 리소스를 확인하고 있습니다.</div></section>
+    <div class="sidebar-bottom"><div class="connection"><i id="connection-dot"></i><span id="connection-text">서버 연결 중</span></div><div id="sidebar-gpu">로컬 GPU 확인 중</div><span class="version">QWEN IMAGE EDIT / 2511</span></div>
+  </aside>
+  <div id="sidebar-resize" role="separator" aria-label="사이드바 너비 조절" aria-orientation="vertical" aria-controls="sidebar" aria-valuemin="200" aria-valuemax="360" aria-valuenow="224" tabindex="0" title="드래그하거나 방향키로 너비 조절"></div>
+
+  <main class="main">
+    <header class="topbar"><div class="topbar-start"><button type="button" class="icon-button" id="sidebar-toggle" aria-label="사이드바 접기" aria-controls="sidebar" aria-expanded="true" title="사이드바 접기"><span data-icon="sidebar"></span></button><div class="breadcrumb">워크스페이스 <span>/</span> <strong id="breadcrumb-page">이미지 편집</strong></div></div><div class="topbar-right"><span class="local-badge"><i></i> 로컬 워크스페이스</span><button type="button" id="theme-toggle" aria-label="라이트 테마로 전환" title="라이트 테마로 전환"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button><span class="avatar">C</span></div></header>
+    <section class="page active" id="page-editor">
+      <div class="page-heading"><div><div class="eyebrow">CREATE SOMETHING DIFFERENT</div><h1>이미지 편집 <span class="version-pill">2511</span></h1><p>이미지를 선택하고, 상상한 변화를 입력하세요.</p></div><button class="button secondary" id="reset-editor"><span data-icon="plus"></span>새 작업</button></div>
+      <div class="editor-grid">
+        <form id="generation-form" class="editor-controls panel">
+          <div class="panel-heading"><h2><span data-icon="sliders"></span>편집 설정</h2><span class="subtle">IMAGE TO IMAGE</span></div>
+          <div class="control-body">
+            <label class="field-label" for="main-model">메인 모델 <button type="button" class="text-button" data-page="models">관리 <span>↗</span></button></label>
+            <select id="main-model" aria-label="메인 모델 선택"></select>
+            <div class="model-ready" id="model-ready"></div>
+            <div class="field-label">메인 이미지 <span class="required-dot">필수</span></div>
+            <label class="upload-zone" id="main-drop" tabindex="0" role="button" aria-label="메인 이미지 선택">
+              <input type="file" id="main-file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+              <span class="upload-symbol" data-icon="upload"></span><strong>이미지를 여기에 놓으세요</strong><span>또는 클릭하여 파일 선택</span><small>PNG, JPG, WebP, BMP · 최대 20MB</small>
+            </label>
+            <div id="main-preview" class="selected-image" hidden></div>
+            <div class="region-controls"><label class="preserve-label"><input id="preserve-original" type="checkbox" checked>수정 영역만 편집 · 원본 보존</label><div class="region-buttons"><button type="button" class="button secondary small" id="edit-mask">수정 영역 지정</button><button type="button" class="text-button" id="remove-mask" hidden>선택 지우기</button></div><p id="mask-summary">메인 이미지를 선택한 뒤 수정할 영역을 칠해주세요.</p><small>지울 물체와 새 물체가 놓일 공간까지 포함하세요. 선택 영역은 최대 1536px에서 작업하고 최종 결과는 원본 크기로 저장합니다.</small></div>
+            <div class="field-label">참고 이미지 <span class="optional">선택 · 최대 2장</span></div>
+            <div class="reference-row" id="reference-row"></div>
+            <input type="file" id="reference-file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden>
+            <label class="field-label prompt-label" for="prompt">편집 프롬프트 <span class="required-dot">필수</span><span id="prompt-count">0 / 8,000</span></label>
+            <textarea id="prompt" maxlength="8000" rows="5" placeholder="어떤 부분을 바꾸고 싶으신가요?&#10;예: 배경을 눈 내리는 숲으로 바꾸고, 인물은 그대로 유지해줘." required></textarea>
+            <div class="prompt-tip"><span data-icon="sparkles"></span>참고 이미지가 있다면 이미지 1, 2, 3으로 지칭하세요.</div>
+            <details class="advanced" open><summary>생성 옵션 <span data-icon="chevron"></span></summary>
+            <label class="field-label size-mode-label" for="size-mode">생성 크기</label><select id="size-mode"><option value="manual">직접 지정</option><option value="original">원본 크기</option><option value="ratio">원본 비율 유지</option></select>
+            <div id="size-note" class="size-note" role="status">너비와 높이를 직접 지정합니다. 16px 단위 · 최대 8192px.</div><div class="option-grid">
+              <label>너비 <span>px</span><input id="width" type="number" min="64" max="8192" step="16" value="512" required></label>
+              <label>높이 <span>px</span><input id="height" type="number" min="64" max="8192" step="16" value="512" required></label>
+              <label>샘플링 스텝<input id="steps" type="number" min="1" max="1000" value="20" required></label>
+              <label>시드 <button type="button" class="inline-icon" id="random-seed" title="무작위 시드" aria-label="무작위 시드"><span data-icon="shuffle"></span></button><input id="seed" type="number" min="-1" max="2147483647" value="42" required></label>
+            </div><div class="options-note">EULER <i>·</i> CFG 2.5 <i>·</i> CPU OFFLOAD</div></details>
+          </div>
+          <div class="generate-footer"><div id="editor-message" role="status"></div><button class="button primary generate-button" id="generate-button" type="submit"><span data-icon="sparkles"></span><span>이미지 생성</span><span class="button-arrow">↗</span></button><p>결과와 설정은 히스토리에 자동 저장됩니다.</p></div>
+        </form>
+
+        <div class="result-column">
+          <section class="preview-panel panel">
+            <div class="panel-heading"><h2><span data-icon="image"></span>미리보기</h2><div class="preview-toolbar"><button class="segmented active" id="view-result" type="button" aria-pressed="true">결과</button><button class="segmented" id="view-original" type="button" aria-pressed="false">원본</button><button class="segmented" id="view-compare" type="button" aria-pressed="false">같이 보기</button><a class="icon-button" id="download-result" hidden title="결과 다운로드" aria-label="결과 다운로드"><span data-icon="download"></span></a></div></div>
+            <div class="preview-canvas" id="preview-canvas"><div class="canvas-corner top-left"></div><div class="canvas-corner bottom-right"></div><div class="preview-empty" id="preview-empty"><div class="empty-illustration"><div></div><span data-icon="image"></span><i>✳</i></div><h3>다음 이미지는, 당신의 아이디어에서.</h3><p>메인 이미지와 프롬프트를 입력하면<br>새로운 결과가 이곳에 나타납니다.</p><span class="empty-tag">POWERED BY QWEN IMAGE EDIT</span></div><img id="result-image" alt="이미지 미리보기" hidden><span class="image-caption" id="image-caption" hidden></span><div id="compare-preview" class="compare-preview" hidden><figure><figcaption>원본</figcaption><div class="compare-image"><img id="compare-original" alt="비교용 원본 이미지" hidden><span id="compare-original-empty">메인 이미지를 선택하세요.</span></div></figure><figure><figcaption>결과</figcaption><div class="compare-image"><img id="compare-result" alt="비교용 생성 결과" hidden><span id="compare-result-empty">생성이 완료되면 결과가 표시됩니다.</span></div></figure></div></div>
+            <div class="preview-result-actions" id="result-edit-actions" hidden><button type="button" class="button secondary small" id="edit-result"><span data-icon="edit"></span>결과로 다시 편집</button></div><div class="preview-bottom"><span><i></i><span id="preview-status">작업 대기 중</span></span><span id="preview-size">512 × 512 px</span></div>
+          </section>
+          <section class="progress-panel panel" aria-live="polite"><div class="progress-top"><div class="progress-title"><span class="status-orb" id="status-orb"></span><div><h3 id="progress-title">생성할 준비가 되었습니다</h3><span id="progress-description">이미지와 프롬프트를 입력해 시작하세요.</span></div></div><div class="progress-actions"><span id="elapsed-time">00:00</span><button class="button danger small" id="cancel-job" hidden>중단</button></div></div><div class="progress-track"><div id="progress-fill"></div></div><div class="progress-meta"><span id="progress-stage">READY</span><span id="progress-percent">—</span></div><details class="engine-details"><summary>엔진 로그 <span data-icon="terminal"></span></summary><pre id="engine-log">실행을 시작하면 엔진 로그가 표시됩니다.</pre></details></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-analysis" hidden>
+      <div class="page-heading"><div><div class="eyebrow">UNDERSTAND YOUR IMAGE</div><h1>이미지 분석</h1><p>선택한 영역의 오브젝트를 알아보거나 이미지 전체를 분석하세요.</p></div><button type="button" class="button secondary" id="analysis-use-main">편집 이미지 가져오기</button></div>
+      <div class="analysis-grid">
+        <section class="panel"><div class="panel-heading"><h2><span data-icon="image"></span>분석 이미지</h2><span class="subtle" id="analysis-scope">전체 이미지</span></div><div class="analysis-body">
+          <label class="upload-zone" id="analysis-drop" tabindex="0" role="button" aria-label="분석 이미지 선택"><input type="file" id="analysis-file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden><span class="upload-symbol" data-icon="upload"></span><strong>분석할 이미지를 선택하세요</strong><span>클릭 또는 드래그 · 최대 20MB</span></label>
+          <div id="analysis-preview" hidden><div class="analysis-image-frame"><div id="analysis-stage" tabindex="0" role="group" aria-label="분석 영역 선택 이미지" aria-describedby="analysis-region-help"><img id="analysis-image" alt="분석할 이미지" draggable="false"><div id="analysis-selection" hidden></div></div></div><p id="analysis-filename"></p></div>
+          <div class="analysis-toolbar"><button type="button" class="button secondary small" id="analysis-pick">이미지 변경</button><button type="button" class="button secondary small" id="analysis-region">영역 선택</button><button type="button" class="text-button" id="analysis-clear">선택 해제 · 전체 분석</button></div>
+          <p class="analysis-help" id="analysis-region-help">영역 선택 후 이미지에서 드래그하세요. 사물 전체와 주변을 조금 포함하면 인식에 도움이 됩니다. 선택이 없으면 전체 이미지를 분석합니다. 키보드: 방향키로 이동, Shift+방향키로 크기 조절.</p>
+          <p class="analysis-help" id="analysis-model"></p>
+          <div id="analysis-message" role="status" aria-live="polite"></div>
+          <div class="analysis-actions"><button type="button" class="button primary" id="analysis-run"><span data-icon="search"></span>전체 이미지 분석</button><button type="button" class="button secondary" id="analysis-cancel" hidden>분석 중단</button></div>
+        </div></section>
+        <section class="panel analysis-results"><div class="panel-heading"><h2><span data-icon="layers"></span>오브젝트 분석 결과</h2><span class="subtle" id="analysis-count"></span></div><div class="analysis-body" id="analysis-results" aria-live="polite"><p class="analysis-help">이미지를 분석하면 오브젝트 이름, 위치와 설명이 여기에 표시됩니다.</p></div></section>
+      </div>
+    </section>
+    <section class="page" id="page-analysis-history" hidden>
+      <div class="page-heading"><div><div class="eyebrow">YOUR IMAGE INSIGHTS</div><h1>분석 히스토리</h1><p>이전 이미지와 선택 영역, 오브젝트 분석 내용을 확인하세요.</p></div><button type="button" class="button secondary" data-page="analysis">새 이미지 분석</button></div>
+      <div id="analysis-history-error" class="form-error" role="alert"></div><div id="analysis-history-grid" class="analysis-history-grid"></div>
+    </section>
+    <section class="page" id="page-models" hidden>
+      <div class="page-heading"><div><div class="eyebrow">YOUR LOCAL MODEL LIBRARY</div><h1>모델 라이브러리</h1><p>메인 모델과 보조 모델을 확인하고 실행 구성을 선택하세요.</p></div><div class="heading-actions"><button class="button secondary" id="scan-models"><span data-icon="refresh"></span>새로고침</button><button type="button" class="button secondary" id="browse-model" aria-label="모델 파일 선택" title="모델 파일 선택"><span data-icon="folder"></span></button><button class="button primary" id="register-model"><span data-icon="plus"></span>모델 경로 등록</button></div></div>
+      <div class="model-summary" id="model-summary"></div>
+      <div class="library-heading"><div><h2>메인 모델 <span id="main-model-count"></span></h2><p>이미지 생성과 편집을 수행하는 모델</p></div><span class="subtle">GGUF / SAFETENSORS</span></div><div class="model-list panel" id="main-model-list"></div>
+      <div class="library-heading"><div><h2>보조 모델 <span id="aux-model-count"></span></h2><p>이미지와 프롬프트를 처리하는 인코더 및 VAE</p></div><span class="subtle">VAE / TEXT / VISION</span></div><div class="model-list panel" id="aux-model-list"></div>
+      <div class="library-footnote"><span data-icon="info"></span>Qwen Image Edit 2511, FLUX.2 Klein 9B, Qwen Image 2.1 Turbo를 지원합니다. 메인 모델을 선택하면 호환되는 보조 모델을 자동 연결합니다. 메인 이미지는 첫 번째, 참고 이미지는 두 번째와 세 번째 이미지로 전달됩니다.</div>
+    </section>
+
+    <section class="page" id="page-history" hidden>
+      <div class="page-heading"><div><div class="eyebrow">EVERY ITERATION, IN ONE PLACE</div><h1>실행 히스토리</h1><p>좋아하는 결과를 모으고, 이전 아이디어에서 이어서 편집하세요.</p></div><button class="button secondary" data-page="editor"><span data-icon="plus"></span>이미지 편집</button></div>
+      <div class="history-toolbar"><div class="history-filters"><button class="filter-button active" data-filter="all">전체 기록 <span id="all-count">0</span></button><button class="filter-button" data-filter="favorites"><span data-icon="star"></span>별표 표시 <span id="favorite-count">0</span></button></div><span class="subtle">최신순</span></div>
+      <div class="history-grid" id="history-grid"></div>
+    </section>
+    <footer class="main-footer"><span>House Edit Studio</span><span>모든 생성 작업과 실행 기록은 이 PC에서 처리됩니다.</span></footer>
+  </main>
+
+  <dialog id="model-dialog"><form id="register-form"><div class="dialog-header"><h2>모델 경로 등록</h2><button type="button" class="icon-button" data-close-dialog="model-dialog" aria-label="닫기">×</button></div><p>PC에 있는 모델 파일을 선택하거나 절대 경로를 입력하세요.</p><label class="field-label" for="register-role">모델 역할</label><select id="register-role"><option value="model">메인 모델</option><option value="vae">VAE</option><option value="text_encoder">텍스트 인코더</option><option value="vision_encoder">비전 인코더</option></select><label class="field-label" for="register-path">파일 경로</label><div class="model-path-field"><input id="register-path" placeholder="C:\models\qwen-image-edit-2511-Q4_K_S.gguf" required><button type="button" class="button secondary" id="browse-model-path" aria-label="경로에서 모델 파일 선택" title="모델 파일 선택"><span data-icon="folder"></span></button></div><div id="register-error" class="form-error" role="alert"></div><div class="dialog-footer"><button type="button" class="button secondary" data-close-dialog="model-dialog">취소</button><button type="submit" class="button primary">등록</button></div></form></dialog>
+  <dialog id="history-dialog"><form id="history-action-form"><div class="dialog-header"><h2 id="history-dialog-title"></h2><button type="button" class="icon-button" data-close-dialog="history-dialog" aria-label="닫기">×</button></div><p id="history-dialog-description"></p><input id="history-title-input" maxlength="100" aria-label="실행 이름"><div class="dialog-footer"><button type="button" class="button secondary" data-close-dialog="history-dialog">취소</button><button type="submit" class="button primary" id="history-confirm">저장</button></div></form></dialog>
+  <dialog id="model-files-dialog"><div class="dialog-header"><h2>모델 파일 선택</h2><button type="button" class="icon-button" data-close-dialog="model-files-dialog" aria-label="파일 선택 창 닫기">×</button></div><p>이 PC의 폴더를 열고 GGUF 또는 safetensors 파일을 선택하세요.</p><form id="model-folder-form" class="model-path-field"><input id="model-folder-path" aria-label="폴더 경로" required><button class="button secondary" type="submit">폴더 열기</button></form><div class="file-browser-heading"><button type="button" class="button secondary small" id="model-folder-up">상위 폴더 ↑</button><span>GGUF / SAFETENSORS</span></div><div id="model-files-error" class="form-error" role="alert"></div><div id="model-files-list" class="model-files-list"></div><div class="dialog-footer"><button type="button" class="button secondary" data-close-dialog="model-files-dialog">취소</button></div></dialog>
+  <dialog id="mask-dialog"><div class="dialog-header"><h2>수정할 영역 지정</h2><button type="button" class="icon-button" data-close-dialog="mask-dialog" aria-label="수정 영역 창 닫기">×</button></div><p>칠한 영역만 바뀝니다. 지울 물체와 새 물체가 들어갈 공간을 함께 칠하세요. 떨어진 여러 영역도 지정할 수 있습니다.</p><div class="mask-toolbar"><button type="button" class="segmented active" data-mask-tool="brush">브러시</button><button type="button" class="segmented" data-mask-tool="erase">지우개</button><label for="mask-brush-size">굵기</label><input id="mask-brush-size" type="range" min="8" max="160" value="40"><button type="button" class="button secondary small" id="mask-clear">전체 지우기</button></div><div class="mask-stage-container"><div id="mask-stage"><img id="mask-source-image" alt="수정할 원본 이미지"><canvas id="mask-canvas" aria-label="수정 영역 브러시 캔버스"></canvas></div></div><div id="mask-error" class="form-error" role="alert"></div><div class="dialog-footer"><button type="button" class="button secondary" data-close-dialog="mask-dialog">취소</button><button type="button" class="button primary" id="mask-apply">영역 적용</button></div></dialog>
+  <dialog id="analysis-history-dialog"><div class="dialog-header"><h2 id="analysis-history-title">분석 내역</h2><button type="button" class="icon-button" data-close-dialog="analysis-history-dialog" aria-label="분석 내역 닫기">×</button></div><p id="analysis-history-metadata"></p><p id="analysis-history-time"></p><div class="analysis-history-detail"><div><h3>원본 이미지 · 선택 영역</h3><div class="analysis-history-image-frame"><div class="analysis-history-source"><img id="analysis-history-original" alt="분석 원본 이미지"><div id="analysis-history-region" hidden></div></div></div><h3 id="analysis-history-preview-label">분석 이미지</h3><img id="analysis-history-preview" alt="모델에 전달한 분석 이미지"></div><div id="analysis-history-results"></div></div><div class="dialog-footer"><button type="button" class="button secondary" data-close-dialog="analysis-history-dialog">닫기</button></div></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

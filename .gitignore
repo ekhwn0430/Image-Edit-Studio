@@ -1,0 +1,13 @@
+.idea
+.plans
+/runtime/
+/downloads/
+/models/
+/outputs/
+/inputs/
+/tests/.tmp-*/
+/node_modules/
+/data/
+tests/
+logs/
+*.log

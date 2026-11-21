@@ -1,0 +1,28 @@
+{
+  "engine": "runtime/vulkan/sd-cli.exe",
+  "backend": "Vulkan1",
+  "model": "C:\\Project\\LMStudio\\models\\qwen-image-edit-2511-Q4_K_S.gguf",
+  "vae": "C:\\Project\\LMStudio\\models\\qwen_image_vae.safetensors",
+  "text_encoder": "C:\\Project\\LMStudio\\models\\Qwen2.5-VL-7B-Instruct.Q4_K_M.gguf",
+  "vision_encoder": "C:\\Project\\LMStudio\\models\\Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf",
+  "modelProfiles": {
+    "qwen-edit-2511": {
+      "model": "C:\\Project\\LMStudio\\models\\qwen-image-edit-2511-Q4_K_S.gguf",
+      "vae": "C:\\Project\\LMStudio\\models\\qwen_image_vae.safetensors",
+      "text_encoder": "C:\\Project\\LMStudio\\models\\Qwen2.5-VL-7B-Instruct.Q4_K_M.gguf",
+      "vision_encoder": "C:\\Project\\LMStudio\\models\\Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf"
+    },
+    "flux2-klein-9b": {
+      "model": "C:\\Project\\LMStudio\\models\\flux-2-klein-9b-Q4_K_M.gguf",
+      "vae": "C:\\Project\\LMStudio\\models\\flux2_vae.safetensors",
+      "text_encoder": "C:\\Project\\LMStudio\\models\\Qwen3-8B-Q4_K_M.gguf",
+      "vision_encoder": ""
+    },
+    "qwen21-turbo": {
+      "model": "C:\\Project\\LMStudio\\models\\qwen-image-2.1-turbo-Q4_K_M.gguf",
+      "vae": "C:\\Project\\LMStudio\\models\\qwen_image_2.1_vae_bf16.safetensors",
+      "text_encoder": "C:\\Project\\LMStudio\\models\\Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+      "vision_encoder": "C:\\Project\\LMStudio\\models\\mmproj-Qwen3VL-8B-Instruct-F16.gguf"
+    }
+  }
+}

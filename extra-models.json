@@ -1,0 +1,7 @@
+[
+  {"name":"Qwen3-8B-Q4_K_M.gguf","repo":"unsloth/Qwen3-8B-GGUF","file":"Qwen3-8B-Q4_K_M.gguf","size":5027784512,"sha256":"120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4"},
+  {"name":"flux2_vae.safetensors","repo":"Comfy-Org/flux2-klein-9B","file":"split_files/vae/flux2-vae.safetensors","size":336211292,"sha256":"868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3"},
+  {"name":"Qwen3VL-8B-Instruct-Q4_K_M.gguf","repo":"Qwen/Qwen3-VL-8B-Instruct-GGUF","file":"Qwen3VL-8B-Instruct-Q4_K_M.gguf","size":5027784800,"sha256":"67d1659bfe71b89d50b45a4ad1a9e5b997e5bb16ce5da66a6a6167abd569e9e2"},
+  {"name":"mmproj-Qwen3VL-8B-Instruct-F16.gguf","repo":"Qwen/Qwen3-VL-8B-Instruct-GGUF","file":"mmproj-Qwen3VL-8B-Instruct-F16.gguf","size":1159029824,"sha256":"ca524100ebf825c9a870db1c580d03879e0da0ab2541697e2458e64891cf9d38"},
+  {"name":"qwen_image_2.1_vae_bf16.safetensors","repo":"Comfy-Org/Qwen-Image-2.1","file":"vae/qwen_image_2.1_vae_bf16.safetensors","size":675509688,"sha256":"bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9"}
+]
