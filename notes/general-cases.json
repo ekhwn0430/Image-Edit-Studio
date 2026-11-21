@@ -1,0 +1,8 @@
+[
+  {"id": "g0184_bath", "image": "data/pic/example1/RUINO_0184_P1708267.jpg", "type": "바꾸기", "source": "욕조 겉면 타일을 나무로 바꿔줘"},
+  {"id": "g0168_vanity", "image": "data/pic/example1/RUINO_0168_P1708225.jpg", "type": "지우기+추가", "source": "거울 떼고 수건걸이 달아줘"},
+  {"id": "g0143_hall", "image": "data/pic/example1/RUINO_0143_P1708173.jpg", "type": "지우기", "source": "왼쪽 유리문 지워줘"},
+  {"id": "g0047_kitchen", "image": "data/pic/example1/RUINO_0047_P1708113.jpg", "type": "지우기", "source": "후드 지워줘"},
+  {"id": "g0078_living", "image": "data/pic/example1/RUINO_0078_P1707889.jpg", "type": "추가", "source": "창문 앞에 소파 놔줘"},
+  {"id": "g0081_room", "image": "data/pic/example1/RUINO_0081_P1707895.jpg", "type": "추가", "source": "침대 하나 넣어줘"}
+]

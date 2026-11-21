@@ -1,0 +1,27 @@
+{
+  "server": "http://127.0.0.1:3212",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "qwen_rewrite_both",
+      "hypothesis": "H1",
+      "description": "Qwen2.5-VL 사진 보고 재작성: 변기와 휴지걸이 지워줘",
+      "prompt": "Remove the toilet and the toilet paper holder from the image. Replace the toilet with a seamless continuation of the wall tiles and the toilet paper holder with a small, discreet, and modern-looking fixture that blends with the wall. Ensure the surrounding surfaces remain unchanged."
+    },
+    {
+      "id": "qwen_rewrite_full",
+      "hypothesis": "H1",
+      "description": "Qwen2.5-VL 사진 보고 재작성: 변기와 휴지걸이 지우고 미니 화단 추가해줘",
+      "prompt": "Remove the toilet and the toilet paper holder. Add a small, rectangular mini flower pot in the space where the toilet paper holder was located. Ensure the pot is placed on the floor and matches the surrounding surfaces. Everything else in the photo should remain unchanged."
+    }
+  ]
+}

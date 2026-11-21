@@ -1,0 +1,162 @@
+{
+  "server": "http://127.0.0.1:3211",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42
+  ],
+  "runs": [
+    {
+      "id": "erase_toilet_en",
+      "hypothesis": "H1",
+      "description": "변기 지워줘의 직역",
+      "prompt": "Remove the toilet."
+    },
+    {
+      "id": "erase_holder_en",
+      "hypothesis": "H1",
+      "description": "휴지걸이 지워줘의 직역",
+      "prompt": "Remove the toilet paper holder."
+    },
+    {
+      "id": "erase_both_en",
+      "hypothesis": "H1",
+      "description": "변기와 휴지걸이 지워줘의 직역",
+      "prompt": "Remove the toilet and the toilet paper holder."
+    },
+    {
+      "id": "seq_erase_ko",
+      "hypothesis": "H2",
+      "description": "한국어로 하나씩 순서대로 지우기",
+      "prompt": [
+        "변기 지워줘",
+        "휴지걸이 지워줘"
+      ]
+    },
+    {
+      "id": "seq_erase_en",
+      "hypothesis": "H2",
+      "description": "영어로 하나씩 순서대로 지우기",
+      "prompt": [
+        "Remove the toilet.",
+        "Remove the toilet paper holder."
+      ]
+    },
+    {
+      "id": "erase_holder_ko_right",
+      "hypothesis": "H4",
+      "description": "위치 정보 추가(한국어)",
+      "prompt": "오른쪽 벽의 휴지걸이 지워줘"
+    },
+    {
+      "id": "erase_holder_en_right",
+      "hypothesis": "H4",
+      "description": "위치 정보 추가(영어)",
+      "prompt": "Remove the toilet paper holder on the right wall."
+    },
+    {
+      "id": "erase_holder_ko_syn",
+      "hypothesis": "H4",
+      "description": "동의어: 휴지 홀더",
+      "prompt": "휴지 홀더 지워줘"
+    },
+    {
+      "id": "erase_toilet_ko_syn1",
+      "hypothesis": "H4",
+      "description": "동의어: 양변기",
+      "prompt": "양변기 지워줘"
+    },
+    {
+      "id": "erase_toilet_ko_syn2",
+      "hypothesis": "H4",
+      "description": "동의어: 좌변기",
+      "prompt": "좌변기 지워줘"
+    },
+    {
+      "id": "full_ko",
+      "hypothesis": "H1",
+      "description": "원래 과제 문장(한국어)",
+      "prompt": "변기와 휴지걸이 지우고 미니 화단 추가해줘"
+    },
+    {
+      "id": "full_en",
+      "hypothesis": "H1",
+      "description": "원래 과제 문장의 직역",
+      "prompt": "Remove the toilet and the toilet paper holder, and add a mini flower bed."
+    },
+    {
+      "id": "seq_full_ko",
+      "hypothesis": "H2",
+      "description": "과제를 3단계로 나눔(한국어)",
+      "prompt": [
+        "변기 지워줘",
+        "휴지걸이 지워줘",
+        "미니 화단 추가해줘"
+      ]
+    },
+    {
+      "id": "seq_full_en",
+      "hypothesis": "H2",
+      "description": "과제를 3단계로 나눔(영어)",
+      "prompt": [
+        "Remove the toilet.",
+        "Remove the toilet paper holder.",
+        "Add a mini flower bed."
+      ]
+    },
+    {
+      "id": "erase_both_ko_cfg4",
+      "hypothesis": "H3",
+      "description": "CFG 2.5 -> 4",
+      "cfg": 4,
+      "prompt": "변기와 휴지걸이 지워줘"
+    },
+    {
+      "id": "erase_both_ko_cfg6",
+      "hypothesis": "H3",
+      "description": "CFG 2.5 -> 6",
+      "cfg": 6,
+      "prompt": "변기와 휴지걸이 지워줘"
+    },
+    {
+      "id": "erase_holder_ko_cfg6",
+      "hypothesis": "H3",
+      "description": "CFG 2.5 -> 6",
+      "cfg": 6,
+      "prompt": "휴지걸이 지워줘"
+    },
+    {
+      "id": "erase_both_ko_steps40",
+      "hypothesis": "H3",
+      "description": "스텝 20 -> 40",
+      "steps": 40,
+      "prompt": "변기와 휴지걸이 지워줘"
+    },
+    {
+      "id": "erase_both_en_detail",
+      "hypothesis": "H1",
+      "description": "영어 상세 지시(위치, 채울 내용, 유지 조건)",
+      "prompt": "Remove the white toilet standing on the floor. Remove the black toilet paper holder on the right wall below the window. Fill both areas with the same gray tiles as the surrounding floor and wall. Keep everything else unchanged."
+    },
+    {
+      "id": "full_en_detail",
+      "hypothesis": "H1",
+      "description": "과제 전체 영어 상세 지시",
+      "prompt": "Remove the toilet completely, including its water pipe and wall valve. Remove the toilet paper holder on the right wall. Fill the empty area with the same gray stone tiles as the surrounding wall and floor. Then place one small rectangular planter with green plants on the floor where the toilet was. Keep the walls, window, ceiling and camera angle unchanged."
+    },
+    {
+      "id": "erase_holder_zh",
+      "hypothesis": "H1",
+      "description": "휴지걸이 지워줘의 중국어 번역",
+      "prompt": "移除卫生纸架。"
+    },
+    {
+      "id": "erase_both_zh",
+      "hypothesis": "H1",
+      "description": "변기와 휴지걸이 지워줘의 중국어 번역",
+      "prompt": "移除马桶和卫生纸架。"
+    }
+  ]
+}

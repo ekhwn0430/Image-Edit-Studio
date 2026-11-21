@@ -1,0 +1,38 @@
+[
+  {
+    "id": "qwen_translate_holder",
+    "source": "휴지걸이 지워줘",
+    "mode": "translate",
+    "output": "Remove the paperclip."
+  },
+  {
+    "id": "qwen_rewrite_holder",
+    "source": "휴지걸이 지워줘",
+    "mode": "rewrite",
+    "output": "Remove the toilet paper holder from the wall next to the toilet. Replace the area with a smooth, neutral-colored surface to match the surrounding tiles. Everything else in the photo should remain unchanged."
+  },
+  {
+    "id": "qwen_translate_both",
+    "source": "변기와 휴지걸이 지워줘",
+    "mode": "translate",
+    "output": "Remove the toilet and toilet paper holder."
+  },
+  {
+    "id": "qwen_rewrite_both",
+    "source": "변기와 휴지걸이 지워줘",
+    "mode": "rewrite",
+    "output": "Remove the toilet and the toilet paper holder from the image. Replace the toilet with a seamless continuation of the wall tiles and the toilet paper holder with a small, discreet, and modern-looking fixture that blends with the wall. Ensure the surrounding surfaces remain unchanged."
+  },
+  {
+    "id": "qwen_translate_full",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "mode": "translate",
+    "output": "Remove the toilet and paper holder and add a mini flower bed."
+  },
+  {
+    "id": "qwen_rewrite_full",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "mode": "rewrite",
+    "output": "Remove the toilet and the toilet paper holder. Add a small, rectangular mini flower pot in the space where the toilet paper holder was located. Ensure the pot is placed on the floor and matches the surrounding surfaces. Everything else in the photo should remain unchanged."
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {"id": "b0172_toilet", "image": "data/pic/example1/RUINO_0172_P1708233.jpg", "source": "변기와 휴지걸이 지워줘"},
+  {"id": "b0143_hall", "image": "data/pic/example1/RUINO_0143_P1708173.jpg", "source": "왼쪽 유리문 지워줘"},
+  {"id": "b0047_kitchen", "image": "data/pic/example1/RUINO_0047_P1708113.jpg", "source": "후드 지워줘"},
+  {"id": "b0168_vanity", "image": "data/pic/example1/RUINO_0168_P1708225.jpg", "source": "거울 떼고 수건걸이 달아줘"},
+  {"id": "b0184_bath", "image": "data/pic/example1/RUINO_0184_P1708267.jpg", "source": "욕조 겉면 타일을 나무로 바꿔줘"}
+]

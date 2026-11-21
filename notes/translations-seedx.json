@@ -1,0 +1,44 @@
+[
+  {
+    "id": "holder_en",
+    "source": "휴지걸이 지워줘",
+    "lang": "en",
+    "prompt": "Translate the following Korean sentence into English:\n휴지걸이 지워줘 <en>",
+    "output": "Please put the tissue box away."
+  },
+  {
+    "id": "holder_zh",
+    "source": "휴지걸이 지워줘",
+    "lang": "zh",
+    "prompt": "Translate the following Korean sentence into Chinese:\n휴지걸이 지워줘 <zh>",
+    "output": "请把纸巾递给我"
+  },
+  {
+    "id": "both_en",
+    "source": "변기와 휴지걸이 지워줘",
+    "lang": "en",
+    "prompt": "Translate the following Korean sentence into English:\n변기와 휴지걸이 지워줘 <en>",
+    "output": "Please put the toilet paper and the tissue holder away."
+  },
+  {
+    "id": "both_zh",
+    "source": "변기와 휴지걸이 지워줘",
+    "lang": "zh",
+    "prompt": "Translate the following Korean sentence into Chinese:\n변기와 휴지걸이 지워줘 <zh>",
+    "output": "请把马桶和纸巾架准备好。"
+  },
+  {
+    "id": "full_en",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "lang": "en",
+    "prompt": "Translate the following Korean sentence into English:\n변기와 휴지걸이 지우고 미니 화단 추가해줘 <en>",
+    "output": "Please cover the toilet and the tissue holder, and add some cute pictures of Minie!"
+  },
+  {
+    "id": "full_zh",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "lang": "zh",
+    "prompt": "Translate the following Korean sentence into Chinese:\n변기와 휴지걸이 지우고 미니 화단 추가해줘 <zh>",
+    "output": "把马桶和纸架挪开，再把我的画挂上去吧。"
+  }
+]

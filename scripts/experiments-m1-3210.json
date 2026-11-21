@@ -1,0 +1,92 @@
+{
+  "server": "http://127.0.0.1:3210",
+  "image": "data/pic/example1/RUINO_0083_P1707899.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "h5c_nowide_0083_ac",
+      "hypothesis": "H5c",
+      "description": "넓혀 자르기 없는 영역 편집 (본 서버 코드): 천장 에어컨 지워줘",
+      "image": "data/pic/example1/RUINO_0083_P1707899.jpg",
+      "width": 640,
+      "height": 448,
+      "mask": "data/pic/example1/masks/auto_m0083_ac.png",
+      "prompt": "Remove the white ceiling-mounted air conditioner located in the center of the ceiling, directly above the open closet. Fill the removed area with the surrounding ceiling texture and color to seamlessly match the rest of the ceiling. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "h5c_nowide_0147_slide",
+      "hypothesis": "H5c",
+      "description": "넓혀 자르기 없는 영역 편집 (본 서버 코드): 오른쪽 유리 미닫이문 지워줘",
+      "image": "data/pic/example1/RUINO_0147_P1708180.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_m0147_slide.png",
+      "prompt": "Remove the right-side sliding glass door, which is a tall, white-framed door with frosted glass panels divided by horizontal lines, located on the right wall of the hallway. Fill the removed area with the surrounding wall and floor surfaces to match the hallway's minimalist white aesthetic. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "h5c_nowide_0182_plant",
+      "hypothesis": "H5c",
+      "description": "넓혀 자르기 없는 영역 편집 (본 서버 코드): 벽 선반에 작은 화분 하나 올려줘",
+      "image": "data/pic/example1/RUINO_0182_P1708257.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_m0182_plant.png",
+      "prompt": "On the built-in wall shelf above the bathtub, place a small potted plant with green leaves, positioned slightly to the right side of the shelf's center, and fill the area around it with the same gray tiled surface as the surrounding walls."
+    },
+    {
+      "id": "h5c_nowide_0127_door",
+      "hypothesis": "H5c",
+      "description": "넓혀 자르기 없는 영역 편집 (본 서버 코드): 왼쪽 문 지우고 창문 아래에 소파 놔줘",
+      "image": "data/pic/example1/RUINO_0127_P1707989.jpg",
+      "width": 640,
+      "height": 448,
+      "mask": "data/pic/example1/masks/auto_m0127_door.png",
+      "prompt": "Remove the door on the left side of the room, and place a sofa on the floor directly beneath the window on the right side, positioned so it fits naturally in that space and matches the room's minimalist aesthetic."
+    },
+    {
+      "id": "h5c_nowide_0153_counter",
+      "hypothesis": "H5c",
+      "description": "넓혀 자르기 없는 영역 편집 (본 서버 코드): 왼쪽 화장대 지우고 그 자리에 화분 놔줘",
+      "image": "data/pic/example1/RUINO_0153_P1708194.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_m0153_counter.png",
+      "prompt": "Remove the white vanity on the left side of the hallway, which has a flat countertop and is built into the wall, and replace it with a small potted plant, approximately 30cm tall and 20cm wide, placed on the floor in the same spot where the vanity was, so that it sits naturally on the light-colored tiled floor, matching the surrounding surfaces, and leave everything else in the photo unchanged."
+    },
+    {
+      "id": "m1_full_0083_ac",
+      "hypothesis": "M1",
+      "description": "방식 비교 전체 편집 (지우기): 천장 에어컨 지워줘",
+      "image": "data/pic/example1/RUINO_0083_P1707899.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Remove the white ceiling-mounted air conditioner located in the center of the ceiling, directly above the open closet. Fill the removed area with the surrounding ceiling texture and color to seamlessly match the rest of the ceiling. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "m1_full_0147_slide",
+      "hypothesis": "M1",
+      "description": "방식 비교 전체 편집 (지우기): 오른쪽 유리 미닫이문 지워줘",
+      "image": "data/pic/example1/RUINO_0147_P1708180.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "Remove the right-side sliding glass door, which is a tall, white-framed door with frosted glass panels divided by horizontal lines, located on the right wall of the hallway. Fill the removed area with the surrounding wall and floor surfaces to match the hallway's minimalist white aesthetic. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "m1_full_0121_desk",
+      "hypothesis": "M1",
+      "description": "방식 비교 전체 편집 (추가): 창문 아래에 책상 놔줘",
+      "image": "data/pic/example1/RUINO_0121_P1707976.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Remove the small window on the right wall and replace it with a rectangular desk that is 1.2 meters wide and 0.6 meters deep, positioned directly beneath the window opening, flush with the wall and floor. Fill the removed area with the surrounding wall and floor textures. Everything else in the photo stays unchanged."
+    }
+  ]
+}

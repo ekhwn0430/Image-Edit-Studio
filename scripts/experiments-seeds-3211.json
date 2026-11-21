@@ -1,0 +1,32 @@
+{
+  "server": "http://127.0.0.1:3211",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "erase_holder_ko",
+      "hypothesis": "baseline",
+      "description": "기준선: 휴지걸이 지워줘",
+      "prompt": "휴지걸이 지워줘"
+    },
+    {
+      "id": "erase_holder_en",
+      "hypothesis": "H1",
+      "description": "휴지걸이 지워줘의 직역",
+      "prompt": "Remove the toilet paper holder."
+    },
+    {
+      "id": "erase_both_ko",
+      "hypothesis": "baseline",
+      "description": "기준선: 변기와 휴지걸이 지워줘",
+      "prompt": "변기와 휴지걸이 지워줘"
+    }
+  ]
+}

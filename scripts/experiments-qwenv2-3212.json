@@ -1,0 +1,33 @@
+{
+  "server": "http://127.0.0.1:3212",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "qwen3_rewriterules_holder",
+      "hypothesis": "H1",
+      "description": "Qwen3-VL 규칙 넣은 재작성: 휴지걸이 지워줘",
+      "prompt": "Remove the toilet paper holder mounted on the right wall, just below the window sill, and fill the space with the surrounding gray tiled wall surface. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "qwen3_rewriterules_both",
+      "hypothesis": "H1",
+      "description": "Qwen3-VL 규칙 넣은 재작성: 변기와 휴지걸이 지워줘",
+      "prompt": "Remove the white toilet located in the center of the room and the silver toilet paper holder mounted on the right wall near the window; fill the areas where these objects were removed with the surrounding gray tiled surfaces to match the existing wall and floor textures."
+    },
+    {
+      "id": "qwen3_rewriterules_full",
+      "hypothesis": "H1",
+      "description": "Qwen3-VL 규칙 넣은 재작성: 변기와 휴지걸이 지우고 미니 화단 추가해줘",
+      "prompt": "Remove the white toilet and the silver toilet paper holder mounted on the right wall, then add a small rectangular planter with green plants in the space where the toilet is located, positioned slightly forward to match the floor level and blend with the gray tiled surroundings."
+    }
+  ]
+}

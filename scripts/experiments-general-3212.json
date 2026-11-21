@@ -1,0 +1,49 @@
+{
+  "server": "http://127.0.0.1:3212",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7
+  ],
+  "runs": [
+    {
+      "id": "g0078_living_ko",
+      "hypothesis": "general",
+      "description": "일반화 추가 한국어 그대로: 창문 앞에 소파 놔줘",
+      "image": "data/pic/example1/RUINO_0078_P1707889.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "창문 앞에 소파 놔줘"
+    },
+    {
+      "id": "g0078_living_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 추가 Qwen3-VL 규칙 재작성: 창문 앞에 소파 놔줘",
+      "image": "data/pic/example1/RUINO_0078_P1707889.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Place a sofa in front of the sliding glass door, positioned centrally on the light gray tiled floor, facing the window to take advantage of the view, and ensure it fits naturally within the room's proportions without obstructing the door or the view."
+    },
+    {
+      "id": "g0081_room_ko",
+      "hypothesis": "general",
+      "description": "일반화 추가 한국어 그대로: 침대 하나 넣어줘",
+      "image": "data/pic/example1/RUINO_0081_P1707895.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "침대 하나 넣어줘"
+    },
+    {
+      "id": "g0081_room_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 추가 Qwen3-VL 규칙 재작성: 침대 하나 넣어줘",
+      "image": "data/pic/example1/RUINO_0081_P1707895.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Add a bed, approximately 1.8 meters long and 1.5 meters wide, positioned against the left wall near the doorway, centered horizontally within the visible space, so it fits snugly against the wall and doesn't obstruct the doorway or the mirror; everything else in the photo stays unchanged."
+    }
+  ]
+}

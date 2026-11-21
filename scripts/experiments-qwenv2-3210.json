@@ -1,0 +1,39 @@
+{
+  "server": "http://127.0.0.1:3210",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "qwen_translatephoto_holder",
+      "hypothesis": "H1",
+      "description": "Qwen2.5-VL 사진 보고 번역: 휴지걸이 지워줘",
+      "prompt": "Remove the toilet paper holder."
+    },
+    {
+      "id": "qwen_translatephoto_full",
+      "hypothesis": "H1",
+      "description": "Qwen2.5-VL 사진 보고 번역: 변기와 휴지걸이 지우고 미니 화단 추가해줘",
+      "prompt": "Remove the toilet and toilet paper holder and add a small planter."
+    },
+    {
+      "id": "qwen_rewriterules_holder",
+      "hypothesis": "H1",
+      "description": "Qwen2.5-VL 규칙 넣은 재작성: 휴지걸이 지워줘",
+      "prompt": "Remove the toilet paper holder from the wall. Fill the area with the surrounding surfaces only. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "qwen_rewriterules_both",
+      "hypothesis": "H1",
+      "description": "Qwen2.5-VL 규칙 넣은 재작성: 변기와 휴지걸이 지워줘",
+      "prompt": "Remove the toilet and the toilet paper holder. Fill the removed area with the surrounding surfaces only."
+    }
+  ]
+}

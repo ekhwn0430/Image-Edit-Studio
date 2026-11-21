@@ -1,0 +1,36 @@
+{
+  "server": "http://127.0.0.1:3211",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "h5b_wide_hall",
+      "hypothesis": "H5b",
+      "description": "잘라낸 영역 짧은 변을 긴 변의 75% 이상으로 넓힘 (워커 코드 수정본): hall",
+      "image": "data/pic/example1/RUINO_0143_P1708173.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_b0143_hall.png",
+      "prompt": "Remove the glass door on the left side of the hallway, which is framed in white and has horizontal frosted glass panels. Fill the removed area with the surrounding white wall and ceiling to match the existing surfaces. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "h5b_cfg25_kitchen",
+      "hypothesis": "H5b",
+      "description": "영역 편집 cfg 4 -> 2.5: kitchen (잘라낸 영역 비율 0.87이라 넓힘 영향 없음)",
+      "image": "data/pic/example1/RUINO_0047_P1708113.jpg",
+      "width": 640,
+      "height": 448,
+      "mask": "data/pic/example1/masks/auto_b0047_kitchen.png",
+      "prompt": "Remove the stainless steel range hood located above the countertop, centered between the upper cabinets, and fill the space with the surrounding white cabinet surfaces to match.",
+      "cfg": 2.5
+    }
+  ]
+}

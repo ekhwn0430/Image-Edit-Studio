@@ -8,6 +8,8 @@
 /tests/.tmp-*/
 /node_modules/
 /data/
-tests/
 logs/
 *.log
+/.claude/
+/notes/weekly/
+__pycache__/

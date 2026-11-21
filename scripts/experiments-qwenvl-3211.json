@@ -1,0 +1,27 @@
+{
+  "server": "http://127.0.0.1:3211",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "qwen_translate_full",
+      "hypothesis": "H1",
+      "description": "Qwen2.5-VL 번역: 변기와 휴지걸이 지우고 미니 화단 추가해줘",
+      "prompt": "Remove the toilet and paper holder and add a mini flower bed."
+    },
+    {
+      "id": "qwen_rewrite_holder",
+      "hypothesis": "H1",
+      "description": "Qwen2.5-VL 사진 보고 재작성: 휴지걸이 지워줘",
+      "prompt": "Remove the toilet paper holder from the wall next to the toilet. Replace the area with a smooth, neutral-colored surface to match the surrounding tiles. Everything else in the photo should remain unchanged."
+    }
+  ]
+}

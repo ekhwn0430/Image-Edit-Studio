@@ -1,0 +1,49 @@
+{
+  "server": "http://127.0.0.1:3211",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7
+  ],
+  "runs": [
+    {
+      "id": "g0143_hall_ko",
+      "hypothesis": "general",
+      "description": "일반화 지우기 한국어 그대로: 왼쪽 유리문 지워줘",
+      "image": "data/pic/example1/RUINO_0143_P1708173.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "왼쪽 유리문 지워줘"
+    },
+    {
+      "id": "g0143_hall_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 지우기 Qwen3-VL 규칙 재작성: 왼쪽 유리문 지워줘",
+      "image": "data/pic/example1/RUINO_0143_P1708173.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "Remove the glass door on the left side of the hallway, which is framed in white and has horizontal frosted glass panels. Fill the removed area with the surrounding white wall and ceiling to match the existing surfaces. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "g0047_kitchen_ko",
+      "hypothesis": "general",
+      "description": "일반화 지우기 한국어 그대로: 후드 지워줘",
+      "image": "data/pic/example1/RUINO_0047_P1708113.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "후드 지워줘"
+    },
+    {
+      "id": "g0047_kitchen_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 지우기 Qwen3-VL 규칙 재작성: 후드 지워줘",
+      "image": "data/pic/example1/RUINO_0047_P1708113.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Remove the stainless steel range hood located above the countertop, centered between the upper cabinets, and fill the space with the surrounding white cabinet surfaces to match."
+    }
+  ]
+}

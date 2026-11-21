@@ -1,0 +1,26 @@
+{
+  "server": "http://127.0.0.1:3210",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "h5b_cfg25_toilet",
+      "hypothesis": "H5b",
+      "description": "영역 편집 cfg 4 -> 2.5 (톤 차이 원인 확인): toilet",
+      "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_b0172_toilet.png",
+      "prompt": "Remove the white toilet located in the center of the room and the silver toilet paper holder mounted on the right wall near the window; fill the areas where these objects were removed with the surrounding gray tiled surfaces to match the existing wall and floor textures.",
+      "cfg": 2.5
+    }
+  ]
+}

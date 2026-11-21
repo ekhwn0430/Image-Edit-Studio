@@ -1,0 +1,83 @@
+{
+  "server": "http://127.0.0.1:3211",
+  "image": "data/pic/example1/RUINO_0083_P1707899.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "m1_region_0083_ac",
+      "hypothesis": "M1",
+      "description": "방식 비교 자동 마스크 영역 편집, 넓혀 자르기 (지우기): 천장 에어컨 지워줘",
+      "image": "data/pic/example1/RUINO_0083_P1707899.jpg",
+      "width": 640,
+      "height": 448,
+      "mask": "data/pic/example1/masks/auto_m0083_ac.png",
+      "prompt": "Remove the white ceiling-mounted air conditioner located in the center of the ceiling, directly above the open closet. Fill the removed area with the surrounding ceiling texture and color to seamlessly match the rest of the ceiling. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "m1_region_0147_slide",
+      "hypothesis": "M1",
+      "description": "방식 비교 자동 마스크 영역 편집, 넓혀 자르기 (지우기): 오른쪽 유리 미닫이문 지워줘",
+      "image": "data/pic/example1/RUINO_0147_P1708180.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_m0147_slide.png",
+      "prompt": "Remove the right-side sliding glass door, which is a tall, white-framed door with frosted glass panels divided by horizontal lines, located on the right wall of the hallway. Fill the removed area with the surrounding wall and floor surfaces to match the hallway's minimalist white aesthetic. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "m1_region_0121_desk",
+      "hypothesis": "M1",
+      "description": "방식 비교 자동 마스크 영역 편집, 넓혀 자르기 (추가): 창문 아래에 책상 놔줘",
+      "image": "data/pic/example1/RUINO_0121_P1707976.jpg",
+      "width": 640,
+      "height": 448,
+      "mask": "data/pic/example1/masks/auto_m0121_desk.png",
+      "prompt": "Remove the small window on the right wall and replace it with a rectangular desk that is 1.2 meters wide and 0.6 meters deep, positioned directly beneath the window opening, flush with the wall and floor. Fill the removed area with the surrounding wall and floor textures. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "m1_region_0182_plant",
+      "hypothesis": "M1",
+      "description": "방식 비교 자동 마스크 영역 편집, 넓혀 자르기 (추가): 벽 선반에 작은 화분 하나 올려줘",
+      "image": "data/pic/example1/RUINO_0182_P1708257.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_m0182_plant.png",
+      "prompt": "On the built-in wall shelf above the bathtub, place a small potted plant with green leaves, positioned slightly to the right side of the shelf's center, and fill the area around it with the same gray tiled surface as the surrounding walls."
+    },
+    {
+      "id": "h5c_wide_vanity",
+      "hypothesis": "H5c",
+      "description": "넓혀 자르기 (워커 코드 수정본): vanity",
+      "image": "data/pic/example1/RUINO_0168_P1708225.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_b0168_vanity.png",
+      "prompt": "Remove the rectangular mirror mounted on the wall above the sink, and install a towel rack in its exact position, matching the wall's gray stone texture and the surrounding metallic finish of the existing towel rack on the right side. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "m1_full_0182_plant",
+      "hypothesis": "M1",
+      "description": "방식 비교 전체 편집 (추가): 벽 선반에 작은 화분 하나 올려줘",
+      "image": "data/pic/example1/RUINO_0182_P1708257.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "On the built-in wall shelf above the bathtub, place a small potted plant with green leaves, positioned slightly to the right side of the shelf's center, and fill the area around it with the same gray tiled surface as the surrounding walls."
+    },
+    {
+      "id": "m1_full_0132_cabinet",
+      "hypothesis": "M1",
+      "description": "방식 비교 전체 편집 (바꾸기): 세면대 하부장을 나무로 바꿔줘",
+      "image": "data/pic/example1/RUINO_0132_P1708000.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "Replace the gray vanity cabinet under the sink with a wooden cabinet of the same size and shape, positioned exactly where the current cabinet is, matching the surrounding beige tiled floor and wall surfaces, and ensure everything else in the photo stays unchanged."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "g0184_bath",
+    "image": "data/pic/example1/RUINO_0184_P1708267.jpg",
+    "type": "바꾸기",
+    "source": "욕조 겉면 타일을 나무로 바꿔줘",
+    "mode": "rewriterules",
+    "output": "Replace the outer surface tiles of the bathtub with wood, matching the surrounding gray stone tile texture and color for the removed areas, and place the new wooden surface exactly where the current bathtub exterior is located, ensuring it seamlessly integrates with the existing wall and floor tiles, while keeping everything else in the photo unchanged."
+  },
+  {
+    "id": "g0168_vanity",
+    "image": "data/pic/example1/RUINO_0168_P1708225.jpg",
+    "type": "지우기+추가",
+    "source": "거울 떼고 수건걸이 달아줘",
+    "mode": "rewriterules",
+    "output": "Remove the rectangular mirror mounted on the wall above the sink, and install a towel rack in its exact position, matching the wall's gray stone texture and the surrounding metallic finish of the existing towel rack on the right side. Everything else in the photo stays unchanged."
+  },
+  {
+    "id": "g0143_hall",
+    "image": "data/pic/example1/RUINO_0143_P1708173.jpg",
+    "type": "지우기",
+    "source": "왼쪽 유리문 지워줘",
+    "mode": "rewriterules",
+    "output": "Remove the glass door on the left side of the hallway, which is framed in white and has horizontal frosted glass panels. Fill the removed area with the surrounding white wall and ceiling to match the existing surfaces. Everything else in the photo stays unchanged."
+  },
+  {
+    "id": "g0047_kitchen",
+    "image": "data/pic/example1/RUINO_0047_P1708113.jpg",
+    "type": "지우기",
+    "source": "후드 지워줘",
+    "mode": "rewriterules",
+    "output": "Remove the stainless steel range hood located above the countertop, centered between the upper cabinets, and fill the space with the surrounding white cabinet surfaces to match."
+  },
+  {
+    "id": "g0078_living",
+    "image": "data/pic/example1/RUINO_0078_P1707889.jpg",
+    "type": "추가",
+    "source": "창문 앞에 소파 놔줘",
+    "mode": "rewriterules",
+    "output": "Place a sofa in front of the sliding glass door, positioned centrally on the light gray tiled floor, facing the window to take advantage of the view, and ensure it fits naturally within the room's proportions without obstructing the door or the view."
+  },
+  {
+    "id": "g0081_room",
+    "image": "data/pic/example1/RUINO_0081_P1707895.jpg",
+    "type": "추가",
+    "source": "침대 하나 넣어줘",
+    "mode": "rewriterules",
+    "output": "Add a bed, approximately 1.8 meters long and 1.5 meters wide, positioned against the left wall near the doorway, centered horizontally within the visible space, so it fits snugly against the wall and doesn't obstruct the doorway or the mirror; everything else in the photo stays unchanged."
+  }
+]

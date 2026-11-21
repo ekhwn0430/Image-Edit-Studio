@@ -1,0 +1,25 @@
+{
+  "server": "http://127.0.0.1:3212",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "h5b_wide_bath",
+      "hypothesis": "H5b",
+      "description": "잘라낸 영역 짧은 변을 긴 변의 75% 이상으로 넓힘 (워커 코드 수정본): bath",
+      "image": "data/pic/example1/RUINO_0184_P1708267.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_b0184_bath.png",
+      "prompt": "Replace the outer surface tiles of the bathtub with wood, matching the surrounding gray stone tile texture and color for the removed areas, and place the new wooden surface exactly where the current bathtub exterior is located, ensuring it seamlessly integrates with the existing wall and floor tiles, while keeping everything else in the photo unchanged."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "server": "http://127.0.0.1:3211",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "h5_auto_toilet",
+      "hypothesis": "H5",
+      "description": "Qwen3 박스 자동 마스크 + 영역 편집: toilet",
+      "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_b0172_toilet.png",
+      "prompt": "Remove the white toilet located in the center of the room and the silver toilet paper holder mounted on the right wall near the window; fill the areas where these objects were removed with the surrounding gray tiled surfaces to match the existing wall and floor textures."
+    },
+    {
+      "id": "h5_auto_hall",
+      "hypothesis": "H5",
+      "description": "Qwen3 박스 자동 마스크 + 영역 편집: hall",
+      "image": "data/pic/example1/RUINO_0143_P1708173.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_b0143_hall.png",
+      "prompt": "Remove the glass door on the left side of the hallway, which is framed in white and has horizontal frosted glass panels. Fill the removed area with the surrounding white wall and ceiling to match the existing surfaces. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "h5_auto_kitchen",
+      "hypothesis": "H5",
+      "description": "Qwen3 박스 자동 마스크 + 영역 편집: kitchen",
+      "image": "data/pic/example1/RUINO_0047_P1708113.jpg",
+      "width": 640,
+      "height": 448,
+      "mask": "data/pic/example1/masks/auto_b0047_kitchen.png",
+      "prompt": "Remove the stainless steel range hood located above the countertop, centered between the upper cabinets, and fill the space with the surrounding white cabinet surfaces to match."
+    },
+    {
+      "id": "h5_auto_vanity",
+      "hypothesis": "H5",
+      "description": "Qwen3 박스 자동 마스크 + 영역 편집: vanity",
+      "image": "data/pic/example1/RUINO_0168_P1708225.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_b0168_vanity.png",
+      "prompt": "Remove the rectangular mirror mounted on the wall above the sink, and install a towel rack in its exact position, matching the wall's gray stone texture and the surrounding metallic finish of the existing towel rack on the right side. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "h5_auto_bath",
+      "hypothesis": "H5",
+      "description": "Qwen3 박스 자동 마스크 + 영역 편집: bath",
+      "image": "data/pic/example1/RUINO_0184_P1708267.jpg",
+      "width": 448,
+      "height": 640,
+      "mask": "data/pic/example1/masks/auto_b0184_bath.png",
+      "prompt": "Replace the outer surface tiles of the bathtub with wood, matching the surrounding gray stone tile texture and color for the removed areas, and place the new wooden surface exactly where the current bathtub exterior is located, ensuring it seamlessly integrates with the existing wall and floor tiles, while keeping everything else in the photo unchanged."
+    },
+    {
+      "id": "h7_prefill_kitchen",
+      "hypothesis": "H7",
+      "description": "Qwen3 박스 영역을 흐림으로 미리 채운 뒤 전체 편집: kitchen",
+      "image": "data/pic/example1/prefill/b0047_kitchen.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Remove the stainless steel range hood located above the countertop, centered between the upper cabinets, and fill the space with the surrounding white cabinet surfaces to match."
+    },
+    {
+      "id": "h7_prefill_vanity",
+      "hypothesis": "H7",
+      "description": "Qwen3 박스 영역을 흐림으로 미리 채운 뒤 전체 편집: vanity",
+      "image": "data/pic/example1/prefill/b0168_vanity.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "Remove the rectangular mirror mounted on the wall above the sink, and install a towel rack in its exact position, matching the wall's gray stone texture and the surrounding metallic finish of the existing towel rack on the right side. Everything else in the photo stays unchanged."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "server": "http://127.0.0.1:3211",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "h5b_notile_full",
+      "hypothesis": "H5b",
+      "prompt": "Remove the white toilet located in the center of the room and the silver toilet paper holder mounted on the right wall near the window; fill the areas where these objects were removed so the surrounding gray floor and wall surfaces continue seamlessly, without adding any new tile lines, grout lines or seams.",
+      "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+      "description": "같은 지시문 변경, 전체 편집 (비교 기준 H1/qwen3_rewriterules_both)"
+    }
+  ]
+}

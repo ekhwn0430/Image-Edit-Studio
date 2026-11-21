@@ -38,6 +38,9 @@ export function generationOptions(body) {
   if (!SIZE_MODES.includes(sizeMode)) throw fail(400, '생성 크기 모드가 올바르지 않습니다.');
   const options = { prompt, sizeMode, preserveOriginal: body.preserveOriginal === true || body.preserveOriginal === 'true', width: number('width', 512, 64, MAX_DIMENSION), height: number('height', 512, 64, MAX_DIMENSION), steps: number('steps', 20, 1, 1000), seed: number('seed', 42, -1, 2147483647) };
   if (options.width % 16 || options.height % 16) throw fail(400, '너비와 높이는 16의 배수로 지정하세요.');
+  // Optional override for experiments; null keeps the model profile's CFG.
+  options.cfg = body.cfg === undefined || body.cfg === '' ? null : Number(body.cfg);
+  if (options.cfg !== null && !(options.cfg >= 1 && options.cfg <= 20)) throw fail(400, 'cfg 값이 범위를 벗어났습니다 (1~20).');
   return options;
 }
 
@@ -54,7 +57,7 @@ export function buildArguments(job, directory) {
     '--vae', job.models.vae.path, '--llm', job.models.text_encoder.path,
     ...(job.models.vision_encoder ? ['--llm_vision', job.models.vision_encoder.path] : []),
     ...(profile.modelArgs ? ['--model-args', profile.modelArgs] : []),
-    '--cfg-scale', String(job.preserveOriginal ? profile.regionCfg : profile.cfg), '--sampling-method', 'euler',
+    '--cfg-scale', String(job.cfg ?? (job.preserveOriginal ? profile.regionCfg : profile.cfg)), '--sampling-method', 'euler',
     ...(profile.flowShift ? ['--flow-shift', String(profile.flowShift)] : []),
     ...(profile.sigmas ? ['--sigmas', 'qwen-image-2.1-turbo'] : []),
     '--offload-to-cpu', '--vae-tiling', '--steps', String(job.steps), '--width', String(job.generationWidth || job.width), '--height', String(job.generationHeight || job.height), '--seed', String(job.seed),

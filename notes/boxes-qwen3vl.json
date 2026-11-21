@@ -1,0 +1,96 @@
+[
+  {
+    "id": "b0172_toilet",
+    "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+    "source": "변기와 휴지걸이 지워줘",
+    "reply": "[{\"label\": \"toilet\", \"bbox_2d\": [376, 643, 547, 887]}, {\"label\": \"toilet paper holder\", \"bbox_2d\": [708, 575, 799, 625]}]",
+    "boxes": [
+      {
+        "label": "toilet",
+        "bbox_2d": [
+          376,
+          643,
+          547,
+          887
+        ]
+      },
+      {
+        "label": "toilet paper holder",
+        "bbox_2d": [
+          708,
+          575,
+          799,
+          625
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b0143_hall",
+    "image": "data/pic/example1/RUINO_0143_P1708173.jpg",
+    "source": "왼쪽 유리문 지워줘",
+    "reply": "[{\"label\": \"glass door\", \"bbox_2d\": [263, 339, 340, 768]}]",
+    "boxes": [
+      {
+        "label": "glass door",
+        "bbox_2d": [
+          263,
+          339,
+          340,
+          768
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b0047_kitchen",
+    "image": "data/pic/example1/RUINO_0047_P1708113.jpg",
+    "source": "후드 지워줘",
+    "reply": "[{\"label\": \"hood\", \"bbox_2d\": [362, 282, 493, 456]}]",
+    "boxes": [
+      {
+        "label": "hood",
+        "bbox_2d": [
+          362,
+          282,
+          493,
+          456
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b0168_vanity",
+    "image": "data/pic/example1/RUINO_0168_P1708225.jpg",
+    "source": "거울 떼고 수건걸이 달아줘",
+    "reply": "[{\"label\": \"mirror\", \"bbox_2d\": [517, 283, 725, 512]}]",
+    "boxes": [
+      {
+        "label": "mirror",
+        "bbox_2d": [
+          517,
+          283,
+          725,
+          512
+        ]
+      }
+    ]
+  },
+  {
+    "id": "b0184_bath",
+    "image": "data/pic/example1/RUINO_0184_P1708267.jpg",
+    "source": "욕조 겉면 타일을 나무로 바꿔줘",
+    "reply": "[{\"label\": \"bathtub\", \"bbox_2d\": [64, 652, 956, 932]}]",
+    "boxes": [
+      {
+        "label": "bathtub",
+        "bbox_2d": [
+          64,
+          652,
+          956,
+          932
+        ]
+      }
+    ]
+  }
+]

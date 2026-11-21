@@ -1,0 +1,23 @@
+[
+  {
+    "id": "s0168_vanity",
+    "image": "data/pic/example1/RUINO_0168_P1708225.jpg",
+    "source": "거울 떼고 수건걸이 달아줘",
+    "mode": "split",
+    "output": [
+      "Remove the rectangular mirror mounted on the wall above the sink.",
+      "Add a towel rack on the wall to the right of the sink, at the same height as the mirror's original position, matching the wall's gray tile texture."
+    ]
+  },
+  {
+    "id": "s0172_full",
+    "image": "data/pic/example1/RUINO_0172_P1708233_512x768.jpg",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "mode": "split",
+    "output": [
+      "Remove the white toilet located in the center of the room, against the gray tiled wall.",
+      "Remove the silver toilet paper holder mounted on the right wall, below the window.",
+      "Add a small flower bed, approximately 30cm wide and 20cm deep, in the space where the toilet was, positioned along the back wall, centered between the left and right walls, filled with gray tiles matching the surrounding floor and walls."
+    ]
+  }
+]

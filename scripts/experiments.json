@@ -1,0 +1,21 @@
+{
+  "server": "http://127.0.0.1:3210",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [42, 7, 123, 2026],
+  "runs": [
+    { "id": "E0", "prompt": "변기와 휴지걸이 지우고 미니 화단 추가해줘" },
+    { "id": "E1", "prompt": "Remove the toilet and the toilet paper holder, and add a mini flower bed." },
+    { "id": "E2", "prompt": "Remove the toilet completely, including its water pipe and wall valve. Remove the toilet paper holder on the right wall. Fill the empty area with the same gray stone tiles as the surrounding wall and floor. Then place one small rectangular planter with green plants on the floor where the toilet was. Keep the walls, window, ceiling and camera angle unchanged." },
+    { "id": "E3", "prompt": [
+      "Remove the toilet completely, including its water pipe and wall valve. Remove the toilet paper holder on the right wall. Fill the empty area with the same gray stone tiles as the surrounding wall and floor. Keep everything else unchanged.",
+      "Place one small rectangular planter with green plants on the floor against the back wall. Keep everything else unchanged."
+    ] },
+    { "id": "E5a", "cfg": 4, "prompt": "Remove the toilet completely, including its water pipe and wall valve. Remove the toilet paper holder on the right wall. Fill the empty area with the same gray stone tiles as the surrounding wall and floor. Then place one small rectangular planter with green plants on the floor where the toilet was. Keep the walls, window, ceiling and camera angle unchanged." },
+    { "id": "E5b", "cfg": 6, "prompt": "Remove the toilet completely, including its water pipe and wall valve. Remove the toilet paper holder on the right wall. Fill the empty area with the same gray stone tiles as the surrounding wall and floor. Then place one small rectangular planter with green plants on the floor where the toilet was. Keep the walls, window, ceiling and camera angle unchanged." },
+    { "id": "E6a", "steps": 30, "prompt": "Remove the toilet completely, including its water pipe and wall valve. Remove the toilet paper holder on the right wall. Fill the empty area with the same gray stone tiles as the surrounding wall and floor. Then place one small rectangular planter with green plants on the floor where the toilet was. Keep the walls, window, ceiling and camera angle unchanged." },
+    { "id": "E6b", "steps": 40, "prompt": "Remove the toilet completely, including its water pipe and wall valve. Remove the toilet paper holder on the right wall. Fill the empty area with the same gray stone tiles as the surrounding wall and floor. Then place one small rectangular planter with green plants on the floor where the toilet was. Keep the walls, window, ceiling and camera angle unchanged." }
+  ]
+}

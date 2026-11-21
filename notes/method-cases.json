@@ -1,0 +1,10 @@
+[
+  {"id": "m0083_ac", "image": "data/pic/example1/RUINO_0083_P1707899.jpg", "type": "지우기", "source": "천장 에어컨 지워줘"},
+  {"id": "m0147_slide", "image": "data/pic/example1/RUINO_0147_P1708180.jpg", "type": "지우기", "source": "오른쪽 유리 미닫이문 지워줘"},
+  {"id": "m0121_desk", "image": "data/pic/example1/RUINO_0121_P1707976.jpg", "type": "추가", "source": "창문 아래에 책상 놔줘"},
+  {"id": "m0182_plant", "image": "data/pic/example1/RUINO_0182_P1708257.jpg", "type": "추가", "source": "벽 선반에 작은 화분 하나 올려줘"},
+  {"id": "m0132_cabinet", "image": "data/pic/example1/RUINO_0132_P1708000.jpg", "type": "바꾸기", "source": "세면대 하부장을 나무로 바꿔줘"},
+  {"id": "m0166_mirror", "image": "data/pic/example1/RUINO_0166_P1708220.jpg", "type": "바꾸기", "source": "거울을 둥근 거울로 바꿔줘"},
+  {"id": "m0127_door", "image": "data/pic/example1/RUINO_0127_P1707989.jpg", "type": "지우기+추가", "source": "왼쪽 문 지우고 창문 아래에 소파 놔줘"},
+  {"id": "m0153_counter", "image": "data/pic/example1/RUINO_0153_P1708194.jpg", "type": "지우기+추가", "source": "왼쪽 화장대 지우고 그 자리에 화분 놔줘"}
+]

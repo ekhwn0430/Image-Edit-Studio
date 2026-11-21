@@ -1,0 +1,74 @@
+[
+  {
+    "id": "qwen_translate_holder",
+    "source": "휴지걸이 지워줘",
+    "mode": "translate",
+    "output": "Remove the tissue holder."
+  },
+  {
+    "id": "qwen_translatephoto_holder",
+    "source": "휴지걸이 지워줘",
+    "mode": "translatephoto",
+    "output": "Remove the toilet paper holder"
+  },
+  {
+    "id": "qwen_rewrite_holder",
+    "source": "휴지걸이 지워줘",
+    "mode": "rewrite",
+    "output": "Remove the toilet paper holder mounted on the right wall, just below the window sill. Replace the area where the holder was with a seamless gray tiled surface that matches the surrounding wall tiles. Everything else in the photo stays unchanged."
+  },
+  {
+    "id": "qwen_rewriterules_holder",
+    "source": "휴지걸이 지워줘",
+    "mode": "rewriterules",
+    "output": "Remove the toilet paper holder mounted on the right wall, just below the window sill, and fill the space with the surrounding gray tiled wall surface. Everything else in the photo stays unchanged."
+  },
+  {
+    "id": "qwen_translate_both",
+    "source": "변기와 휴지걸이 지워줘",
+    "mode": "translate",
+    "output": "Remove the toilet and tissue holder."
+  },
+  {
+    "id": "qwen_translatephoto_both",
+    "source": "변기와 휴지걸이 지워줘",
+    "mode": "translatephoto",
+    "output": "Remove the toilet and the toilet paper holder."
+  },
+  {
+    "id": "qwen_rewrite_both",
+    "source": "변기와 휴지걸이 지워줘",
+    "mode": "rewrite",
+    "output": "Remove the white toilet located in the center of the room and the silver toilet paper holder mounted on the right wall near the window. Fill the space where the toilet was with the surrounding gray tiled floor and wall to seamlessly match the existing surfaces. Fill the space where the toilet paper holder was with the gray tiled wall surface. Everything else in the photo stays unchanged."
+  },
+  {
+    "id": "qwen_rewriterules_both",
+    "source": "변기와 휴지걸이 지워줘",
+    "mode": "rewriterules",
+    "output": "Remove the white toilet located in the center of the room and the silver toilet paper holder mounted on the right wall near the window; fill the areas where these objects were removed with the surrounding gray tiled surfaces to match the existing wall and floor textures."
+  },
+  {
+    "id": "qwen_translate_full",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "mode": "translate",
+    "output": "Remove the toilet and tissue holder, and add a mini flower bed."
+  },
+  {
+    "id": "qwen_translatephoto_full",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "mode": "translatephoto",
+    "output": "Remove the toilet and tissue holder, and add a mini flower bed."
+  },
+  {
+    "id": "qwen_rewrite_full",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "mode": "rewrite",
+    "output": "Remove the white toilet and the silver toilet paper holder mounted on the right wall, then add a small rectangular planter with green plants and a simple wooden frame, placing it on the floor in the center of the space, directly where the toilet was, so it matches the gray tiled floor and walls. Everything else in the photo stays unchanged."
+  },
+  {
+    "id": "qwen_rewriterules_full",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "mode": "rewriterules",
+    "output": "Remove the white toilet and the silver toilet paper holder mounted on the right wall, then add a small rectangular planter with green plants in the space where the toilet is located, positioned slightly forward to match the floor level and blend with the gray tiled surroundings."
+  }
+]

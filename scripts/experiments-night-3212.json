@@ -1,0 +1,123 @@
+{
+  "server": "http://127.0.0.1:3212",
+  "image": "data/pic/example1/RUINO_0172_P1708233.jpg",
+  "width": 512,
+  "height": 768,
+  "steps": 20,
+  "seeds": [
+    42,
+    7,
+    123,
+    2026
+  ],
+  "runs": [
+    {
+      "id": "g0184_bath_ko",
+      "hypothesis": "general",
+      "description": "일반화 바꾸기 한국어 그대로: 욕조 겉면 타일을 나무로 바꿔줘",
+      "image": "data/pic/example1/RUINO_0184_P1708267.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "욕조 겉면 타일을 나무로 바꿔줘"
+    },
+    {
+      "id": "g0184_bath_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 바꾸기 Qwen3-VL 규칙 재작성: 욕조 겉면 타일을 나무로 바꿔줘",
+      "image": "data/pic/example1/RUINO_0184_P1708267.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "Replace the outer surface tiles of the bathtub with wood, matching the surrounding gray stone tile texture and color for the removed areas, and place the new wooden surface exactly where the current bathtub exterior is located, ensuring it seamlessly integrates with the existing wall and floor tiles, while keeping everything else in the photo unchanged."
+    },
+    {
+      "id": "g0168_vanity_ko",
+      "hypothesis": "general",
+      "description": "일반화 지우기+추가 한국어 그대로: 거울 떼고 수건걸이 달아줘",
+      "image": "data/pic/example1/RUINO_0168_P1708225.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "거울 떼고 수건걸이 달아줘"
+    },
+    {
+      "id": "g0168_vanity_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 지우기+추가 Qwen3-VL 규칙 재작성: 거울 떼고 수건걸이 달아줘",
+      "image": "data/pic/example1/RUINO_0168_P1708225.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "Remove the rectangular mirror mounted on the wall above the sink, and install a towel rack in its exact position, matching the wall's gray stone texture and the surrounding metallic finish of the existing towel rack on the right side. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "g0143_hall_ko",
+      "hypothesis": "general",
+      "description": "일반화 지우기 한국어 그대로: 왼쪽 유리문 지워줘",
+      "image": "data/pic/example1/RUINO_0143_P1708173.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "왼쪽 유리문 지워줘"
+    },
+    {
+      "id": "g0143_hall_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 지우기 Qwen3-VL 규칙 재작성: 왼쪽 유리문 지워줘",
+      "image": "data/pic/example1/RUINO_0143_P1708173.jpg",
+      "width": 512,
+      "height": 768,
+      "prompt": "Remove the glass door on the left side of the hallway, which is framed in white and has horizontal frosted glass panels. Fill the removed area with the surrounding white wall and ceiling to match the existing surfaces. Everything else in the photo stays unchanged."
+    },
+    {
+      "id": "g0047_kitchen_ko",
+      "hypothesis": "general",
+      "description": "일반화 지우기 한국어 그대로: 후드 지워줘",
+      "image": "data/pic/example1/RUINO_0047_P1708113.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "후드 지워줘"
+    },
+    {
+      "id": "g0047_kitchen_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 지우기 Qwen3-VL 규칙 재작성: 후드 지워줘",
+      "image": "data/pic/example1/RUINO_0047_P1708113.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Remove the stainless steel range hood located above the countertop, centered between the upper cabinets, and fill the space with the surrounding white cabinet surfaces to match."
+    },
+    {
+      "id": "g0078_living_ko",
+      "hypothesis": "general",
+      "description": "일반화 추가 한국어 그대로: 창문 앞에 소파 놔줘",
+      "image": "data/pic/example1/RUINO_0078_P1707889.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "창문 앞에 소파 놔줘"
+    },
+    {
+      "id": "g0078_living_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 추가 Qwen3-VL 규칙 재작성: 창문 앞에 소파 놔줘",
+      "image": "data/pic/example1/RUINO_0078_P1707889.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Place a sofa in front of the sliding glass door, positioned centrally on the light gray tiled floor, facing the window to take advantage of the view, and ensure it fits naturally within the room's proportions without obstructing the door or the view."
+    },
+    {
+      "id": "g0081_room_ko",
+      "hypothesis": "general",
+      "description": "일반화 추가 한국어 그대로: 침대 하나 넣어줘",
+      "image": "data/pic/example1/RUINO_0081_P1707895.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "침대 하나 넣어줘"
+    },
+    {
+      "id": "g0081_room_qwen3",
+      "hypothesis": "general",
+      "description": "일반화 추가 Qwen3-VL 규칙 재작성: 침대 하나 넣어줘",
+      "image": "data/pic/example1/RUINO_0081_P1707895.jpg",
+      "width": 768,
+      "height": 512,
+      "prompt": "Add a bed, approximately 1.8 meters long and 1.5 meters wide, positioned against the left wall near the doorway, centered horizontally within the visible space, so it fits snugly against the wall and doesn't obstruct the doorway or the mirror; everything else in the photo stays unchanged."
+    }
+  ]
+}

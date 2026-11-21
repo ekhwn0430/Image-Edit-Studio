@@ -154,7 +154,7 @@ export class EngineManager {
         prompt: editPrompt(job), width: job.generationWidth || job.width, height: job.generationHeight || job.height,
         seed: job.seed, batch_count: 1, init_image: null, ref_images: refImages,
         sample_params: { sample_method: 'euler', sample_steps: job.steps, ...(profile.flowShift ? { flow_shift: profile.flowShift } : {}),
-          ...(profile.sigmas ? { custom_sigmas: profile.sigmas } : {}), guidance: { txt_cfg: job.preserveOriginal ? profile.regionCfg : profile.cfg } },
+          ...(profile.sigmas ? { custom_sigmas: profile.sigmas } : {}), guidance: { txt_cfg: job.cfg ?? (job.preserveOriginal ? profile.regionCfg : profile.cfg) } },
         vae_tiling_params: { enabled: true, tile_size_w: 256, tile_size_h: 256 }, output_format: 'png', preview: 'none'
       });
       this.remoteId = queued.id;
