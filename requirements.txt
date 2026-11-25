@@ -1,0 +1,4 @@
+# 실험 스크립트(scripts/)용. 실제 패키지는 .venv가 공용 /BiO/anaconda3에서 읽어오며, 버전은 그 환경 기준.
+numpy==1.26.4
+pillow==10.2.0
+torch==2.9.0

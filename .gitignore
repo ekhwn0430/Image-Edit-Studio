@@ -13,3 +13,5 @@ logs/
 /.claude/
 /notes/weekly/
 __pycache__/
+/.venv/
+
