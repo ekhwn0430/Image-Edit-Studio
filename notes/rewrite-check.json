@@ -1,0 +1,92 @@
+[
+  {
+    "id": "qwen_rewriterules_holder",
+    "source": "휴지걸이 지워줘",
+    "same": true,
+    "loadSeconds": 5.68,
+    "totalSeconds": 7.668,
+    "output": "Remove the toilet paper holder mounted on the right wall, just below the window sill, and fill the space with the surrounding gray tiled wall surface. Everything else in the photo stays unchanged.",
+    "saved": "Remove the toilet paper holder mounted on the right wall, just below the window sill, and fill the space with the surrounding gray tiled wall surface. Everything else in the photo stays unchanged.",
+    "error": null
+  },
+  {
+    "id": "qwen_rewriterules_both",
+    "source": "변기와 휴지걸이 지워줘",
+    "same": true,
+    "loadSeconds": 2.362,
+    "totalSeconds": 4.61,
+    "output": "Remove the white toilet located in the center of the room and the silver toilet paper holder mounted on the right wall near the window; fill the areas where these objects were removed with the surrounding gray tiled surfaces to match the existing wall and floor textures.",
+    "saved": "Remove the white toilet located in the center of the room and the silver toilet paper holder mounted on the right wall near the window; fill the areas where these objects were removed with the surrounding gray tiled surfaces to match the existing wall and floor textures.",
+    "error": null
+  },
+  {
+    "id": "qwen_rewriterules_full",
+    "source": "변기와 휴지걸이 지우고 미니 화단 추가해줘",
+    "same": false,
+    "loadSeconds": 2.389,
+    "totalSeconds": 4.684,
+    "output": "Remove the white toilet and the silver toilet paper holder mounted on the right wall, then add a small rectangular planter with green plants in the space where the toilet is located, positioned slightly to the left of the window to match the gray tiled wall and floor.",
+    "saved": "Remove the white toilet and the silver toilet paper holder mounted on the right wall, then add a small rectangular planter with green plants in the space where the toilet is located, positioned slightly forward to match the floor level and blend with the gray tiled surroundings.",
+    "error": null
+  },
+  {
+    "id": "g0184_bath",
+    "source": "욕조 겉면 타일을 나무로 바꿔줘",
+    "same": true,
+    "loadSeconds": 2.334,
+    "totalSeconds": 24.4,
+    "output": "Replace the outer surface tiles of the bathtub with wood, matching the surrounding gray stone tile texture and color for the removed areas, and place the new wooden surface exactly where the current bathtub exterior is located, ensuring it seamlessly integrates with the existing wall and floor tiles, while keeping everything else in the photo unchanged.",
+    "saved": "Replace the outer surface tiles of the bathtub with wood, matching the surrounding gray stone tile texture and color for the removed areas, and place the new wooden surface exactly where the current bathtub exterior is located, ensuring it seamlessly integrates with the existing wall and floor tiles, while keeping everything else in the photo unchanged.",
+    "error": null
+  },
+  {
+    "id": "g0168_vanity",
+    "source": "거울 떼고 수건걸이 달아줘",
+    "same": true,
+    "loadSeconds": 2.348,
+    "totalSeconds": 24.553,
+    "output": "Remove the rectangular mirror mounted on the wall above the sink, and install a towel rack in its exact position, matching the wall's gray stone texture and the surrounding metallic finish of the existing towel rack on the right side. Everything else in the photo stays unchanged.",
+    "saved": "Remove the rectangular mirror mounted on the wall above the sink, and install a towel rack in its exact position, matching the wall's gray stone texture and the surrounding metallic finish of the existing towel rack on the right side. Everything else in the photo stays unchanged.",
+    "error": null
+  },
+  {
+    "id": "g0143_hall",
+    "source": "왼쪽 유리문 지워줘",
+    "same": true,
+    "loadSeconds": 2.388,
+    "totalSeconds": 24.971,
+    "output": "Remove the glass door on the left side of the hallway, which is framed in white and has horizontal frosted glass panels. Fill the removed area with the surrounding white wall and ceiling to match the existing surfaces. Everything else in the photo stays unchanged.",
+    "saved": "Remove the glass door on the left side of the hallway, which is framed in white and has horizontal frosted glass panels. Fill the removed area with the surrounding white wall and ceiling to match the existing surfaces. Everything else in the photo stays unchanged.",
+    "error": null
+  },
+  {
+    "id": "g0047_kitchen",
+    "source": "후드 지워줘",
+    "same": true,
+    "loadSeconds": 2.335,
+    "totalSeconds": 24.559,
+    "output": "Remove the stainless steel range hood located above the countertop, centered between the upper cabinets, and fill the space with the surrounding white cabinet surfaces to match.",
+    "saved": "Remove the stainless steel range hood located above the countertop, centered between the upper cabinets, and fill the space with the surrounding white cabinet surfaces to match.",
+    "error": null
+  },
+  {
+    "id": "g0078_living",
+    "source": "창문 앞에 소파 놔줘",
+    "same": true,
+    "loadSeconds": 2.583,
+    "totalSeconds": 25.522,
+    "output": "Place a sofa in front of the sliding glass door, positioned centrally on the light gray tiled floor, facing the window to take advantage of the view, and ensure it fits naturally within the room's proportions without obstructing the door or the view.",
+    "saved": "Place a sofa in front of the sliding glass door, positioned centrally on the light gray tiled floor, facing the window to take advantage of the view, and ensure it fits naturally within the room's proportions without obstructing the door or the view.",
+    "error": null
+  },
+  {
+    "id": "g0081_room",
+    "source": "침대 하나 넣어줘",
+    "same": true,
+    "loadSeconds": 2.621,
+    "totalSeconds": 25.708,
+    "output": "Add a bed, approximately 1.8 meters long and 1.5 meters wide, positioned against the left wall near the doorway, centered horizontally within the visible space, so it fits snugly against the wall and doesn't obstruct the doorway or the mirror; everything else in the photo stays unchanged.",
+    "saved": "Add a bed, approximately 1.8 meters long and 1.5 meters wide, positioned against the left wall near the doorway, centered horizontally within the visible space, so it fits snugly against the wall and doesn't obstruct the doorway or the mirror; everything else in the photo stays unchanged.",
+    "error": null
+  }
+]

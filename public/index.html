@@ -53,6 +53,7 @@
             <label class="field-label prompt-label" for="prompt">편집 프롬프트 <span class="required-dot">필수</span><span id="prompt-count">0 / 8,000</span></label>
             <textarea id="prompt" maxlength="8000" rows="5" placeholder="어떤 부분을 바꾸고 싶으신가요?&#10;예: 배경을 눈 내리는 숲으로 바꾸고, 인물은 그대로 유지해줘." required></textarea>
             <div class="prompt-tip"><span data-icon="sparkles"></span>참고 이미지가 있다면 이미지 1, 2, 3으로 지칭하세요.</div>
+            <div class="rewrite-box"><div class="rewrite-row"><button type="button" class="button secondary small" id="rewrite-prompt">영어로 다시 쓰기</button><button type="button" class="text-button" id="restore-prompt" hidden>원문으로 되돌리기</button></div><p id="rewrite-message" role="status">한국어 지시를 사진에 맞는 영어 지시로 바꿉니다. 결과를 확인하고 고친 뒤 생성하세요.</p></div>
             <details class="advanced" open><summary>생성 옵션 <span data-icon="chevron"></span></summary>
             <label class="field-label size-mode-label" for="size-mode">생성 크기</label><select id="size-mode"><option value="manual">직접 지정</option><option value="original">원본 크기</option><option value="ratio">원본 비율 유지</option></select>
             <div id="size-note" class="size-note" role="status">너비와 높이를 직접 지정합니다. 16px 단위 · 최대 8192px.</div><div class="option-grid">

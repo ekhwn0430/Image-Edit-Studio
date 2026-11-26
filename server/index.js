@@ -6,6 +6,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const port = Number(process.env.PORT || 3210);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT는 1~65535 정수여야 합니다.');
 const workspace = await createApp({ root });
+// Load the rewrite model on its own GPU now, so the first rewrite does not wait for loading.
+workspace.rewriter.start().catch(error => console.error(`지시문 재작성 모델을 미리 띄우지 못했습니다: ${error.message}`));
 const server = workspace.app.listen(port, '127.0.0.1', () => {
   console.log(`\n  Qwen Edit Studio\n  Local: http://127.0.0.1:${port}\n  Data:  ${path.join(root, 'data')}\n  종료: Ctrl+C\n`);
 });

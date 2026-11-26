@@ -23,7 +23,7 @@ function fakeSpawn({ health = [503, 200], reply = completion('Remove the toilet.
     const child = new EventEmitter();
     child.stdout = new PassThrough();
     child.stderr = new PassThrough();
-    const call = { command, args, options, bodies: [], killed: false };
+    const call = { command, args, options, bodies: [], killed: false, child };
     calls.push(call);
     if (crash) {
       child.kill = () => { call.killed = true; };
@@ -113,17 +113,50 @@ describe('rewriteResult', () => {
 });
 
 describe('PromptRewriter', () => {
-  test('starts llama-server on the rewrite GPU, returns the text and stops the server', async () => {
+  test('starts llama-server on the rewrite GPU and keeps it for the next rewrite', async t => {
     const fake = fakeSpawn();
     const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    t.after(() => rewriter.close());
     assert.equal(await rewriter.rewrite({ path: photo }, '  변기 지워줘 '), 'Remove the toilet.');
+    assert.equal(await rewriter.rewrite({ path: photo }, '후드 지워줘'), 'Remove the toilet.');
+    assert.equal(fake.calls.length, 1);
     const [call] = fake.calls;
     assert.equal(call.options.env.CUDA_VISIBLE_DEVICES, '6');
     assert.ok(call.args.includes(path.join(root, 'Qwen3VL-8B-Instruct-Q4_K_M.gguf')));
-    assert.equal(call.bodies[0].messages[1].content[1].text, '변기 지워줘');
-    assert.ok(call.killed);
+    assert.deepEqual(call.bodies.map(body => body.messages[1].content[1].text), ['변기 지워줘', '후드 지워줘']);
+    assert.equal(call.killed, false);
+    assert.equal(rewriter.view().loaded, true);
     assert.equal(rewriter.busy, false);
-    assert.equal(rewriter.child, null);
+  });
+
+  test('preloading and an early rewrite share one llama-server', async t => {
+    const fake = fakeSpawn({ health: [503, 503, 200] });
+    const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    t.after(() => rewriter.close());
+    const preload = rewriter.start();
+    assert.equal(await rewriter.rewrite({ path: photo }, 'x'), 'Remove the toilet.');
+    await preload;
+    assert.equal(fake.calls.length, 1);
+  });
+
+  test('starts llama-server again after it dies', async t => {
+    const fake = fakeSpawn();
+    const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    t.after(() => rewriter.close());
+    await rewriter.rewrite({ path: photo }, 'x');
+    fake.calls[0].child.kill();
+    await new Promise(resolve => fake.calls[0].child.once('close', resolve));
+    assert.equal(rewriter.view().loaded, false);
+    assert.equal(await rewriter.rewrite({ path: photo }, 'y'), 'Remove the toilet.');
+    assert.equal(fake.calls.length, 2);
+  });
+
+  test('close stops the loaded llama-server', async () => {
+    const fake = fakeSpawn();
+    const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    await rewriter.start();
+    rewriter.close();
+    assert.ok(fake.calls[0].killed);
   });
 
   test('reports a crash during loading with the log tail as 502', async () => {
@@ -135,18 +168,21 @@ describe('PromptRewriter', () => {
       return true;
     });
     assert.equal(rewriter.busy, false);
+    assert.equal(rewriter.view().loaded, false);
   });
 
-  test('passes a llama-server error response through as 502', async () => {
+  test('passes a llama-server error response through as 502 and keeps the server', async t => {
     const fake = fakeSpawn({ status: 400, reply: { error: { message: 'image too large' } } });
     const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    t.after(() => rewriter.close());
     await assert.rejects(rewriter.rewrite({ path: photo }, 'x'), { status: 502, message: /image too large/ });
-    assert.ok(fake.calls[0].killed);
+    assert.equal(fake.calls[0].killed, false);
   });
 
-  test('refuses a second rewrite while one is running', async () => {
+  test('refuses a second rewrite while one is running', async t => {
     const fake = fakeSpawn({ health: [503, 503, 200] });
     const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    t.after(() => rewriter.close());
     const first = rewriter.rewrite({ path: photo }, 'x');
     await assert.rejects(rewriter.rewrite({ path: photo }, 'y'), { status: 409 });
     await first;

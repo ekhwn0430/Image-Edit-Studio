@@ -69,7 +69,10 @@ export class PromptRewriter {
         this.executable = path.join(root, 'runtime', 'analysis', process.platform === 'win32' ? 'llama-server.exe' : 'llama-server');
         this.busy = false;
         this.child = null;
-        this.controller = null;
+        this.base = null;
+        this.starting = null;
+        this.logs = [];
+        this.controller = new AbortController();
     }
 
     settings() {
@@ -82,51 +85,47 @@ export class PromptRewriter {
         let reason = '';
         if (!fs.existsSync(this.executable)) reason = 'llama-server가 없습니다. runtime/analysis/llama-server 링크를 확인하세요.';
         else if (!model || !projector) reason = 'Qwen3-VL-8B 모델 파일이 없습니다. models/ 폴더를 확인하세요.';
-        return { ready: !reason, busy: this.busy, reason };
+        return { ready: !reason, busy: this.busy, loaded: !!this.base, reason };
     }
 
-    /** Rewrites an edit request in any language into one English instruction for the given photo. */
-    async rewrite(file, prompt) {
-        if (this.busy) throw fail(409, '지시문 재작성이 진행 중입니다.');
-        if (!file) throw fail(400, '재작성할 이미지를 선택하세요.');
-        prompt = String(prompt ?? '').trim();
-        if (!prompt || prompt.length > 8000) throw fail(400, '편집 지시문은 1~8,000자로 입력하세요.');
-        this.busy = true;
-        this.controller = new AbortController();
-        try {
-            await this.library.scan();
-            const { ready, reason } = this.view();
-            if (!ready) throw fail(400, reason);
-            const image = await fsp.readFile(file.path);
-            return await this.run(rewriteRequest(image, prompt), this.settings());
-        } catch (error) {
-            // The app's error handler hides 500 messages; 502 keeps the llama-server log tail visible.
-            error.status ??= 502;
-            throw error;
-        } finally {
-            this.busy = false;
-            this.controller = null;
-        }
+    /** Starts llama-server once and keeps it loaded; calls while it is loading share the same wait. */
+    start() {
+        this.starting ??= this.launch().finally(() => { this.starting = null; });
+        return this.starting;
     }
 
-    async run(body, settings) {
+    async launch() {
+        if (this.base) return;
+        await this.library.scan();
+        const { ready, reason } = this.view();
+        if (!ready) throw fail(400, reason);
+        const settings = this.settings();
         const signal = this.controller.signal;
         const port = await freePort();
-        const args = ['--host', '127.0.0.1', '--port', String(port), '-m', settings.model, '--mmproj', settings.projector, 
-            '-ngl', '99', '-c', '8192', '-np', '1', '--image-max-tokens', '2048', '--no-warmup', '--no-webui', '--jinja'];
+        // No --image-max-tokens: capping it changed the rewrites of large photos from the tested ones (notes/rewrite-flags.json).
+        const args = ['--host', '127.0.0.1', '--port', String(port), '-m', settings.model, '--mmproj', settings.projector,
+            '-ngl', '99', '-c', '8192', '-np', '1', '--no-warmup', '--no-webui', '--jinja'];
         // start-web.sh pins the whole app to the generation GPU, so the rewrite server overrides it.
         const env = settings.gpu ? { ...process.env, CUDA_VISIBLE_DEVICES: String(settings.gpu) } : process.env;
         const logs = [];
         let closed = false;
-        this.child = this.spawn(this.executable, args, { cwd: path.dirname(this.executable), env, shell: false, windowsHide: true });
+        const child = this.spawn(this.executable, args, { cwd: path.dirname(this.executable), env, shell: false, windowsHide: true });
         const exit = new Promise(resolve => {
-            this.child.once('error', error => logs.push(error.message));
-            this.child.once('close', code => { closed = true; logs.push(`llama-server 종료 (${code})`); resolve(); });
+            child.once('error', error => logs.push(error.message));
+            child.once('close', code => {
+                closed = true;
+                logs.push(`llama-server 종료 (${code})`);
+                // A crashed server is started again on the next request.
+                if (this.child === child) { this.child = null; this.base = null; }
+                resolve();
+            });
         });
-        for (const stream of [this.child.stdout, this.child.stderr]) {
+        for (const stream of [child.stdout, child.stderr]) {
             stream.setEncoding('utf8');
             stream.on('data', chunk => { logs.push(chunk.slice(-2000)); logs.splice(0, logs.length - 5); });
         }
+        this.child = child;
+        this.logs = logs;
         const base = `http://127.0.0.1:${port}`;
         try {
             const deadline = Date.now() + LOAD_TIMEOUT;
@@ -137,24 +136,49 @@ export class PromptRewriter {
                 if (Date.now() > deadline) throw new Error('재작성 모델 로딩이 3분을 넘었습니다. nvidia-smi로 GPU 사용 현황을 확인하세요.');
                 await pause(250);
             }
-            const response = await fetch(`${base}/v1/chat/completions`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(body),
-                signal: AbortSignal.any([signal, AbortSignal.timeout(LOAD_TIMEOUT)]),
-            });
+        } catch (error) {
+            child.kill();
+            await exit;
+            throw error;
+        }
+        this.base = base;
+    }
+
+    /** Rewrites an edit request in any language into one English instruction for the given photo. */
+    async rewrite(file, prompt) {
+        if (this.busy) throw fail(409, '지시문 재작성이 진행 중입니다.');
+        if (!file) throw fail(400, '재작성할 이미지를 선택하세요.');
+        prompt = String(prompt ?? '').trim();
+        if (!prompt || prompt.length > 8000) throw fail(400, '편집 지시문은 1~8,000자로 입력하세요.');
+        this.busy = true;
+        try {
+            const body = rewriteRequest(await fsp.readFile(file.path), prompt);
+            await this.start();
+            let response;
+            try {
+                response = await fetch(`${this.base}/v1/chat/completions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body),
+                    signal: AbortSignal.any([this.controller.signal, AbortSignal.timeout(LOAD_TIMEOUT)]),
+                });
+            } catch (error) {
+                throw new Error(`llama-server가 응답하지 않습니다 (${error.message}). 로그: ${this.logs.join(' ').slice(-600)}`);
+            }
             const reply = await response.json();
             if (!response.ok) throw new Error(`재작성 요청 실패: ${reply.error?.message || response.status}. llama-server 로그를 확인하세요.`);
             return rewriteResult(reply);
+        } catch (error) {
+            // The app's error handler hides 500 messages; 502 keeps the llama-server log tail visible.
+            error.status ??= 502;
+            throw error;
         } finally {
-            this.child.kill();
-            await exit;
-            this.child = null;
+            this.busy = false;
         }
     }
 
     close() {
-        this.controller?.abort();
+        this.controller.abort();
         this.child?.kill();
     }
 }

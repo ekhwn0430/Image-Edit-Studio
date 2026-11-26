@@ -307,7 +307,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
 
 - 구조
   - `server/rewrite.js`의 `PromptRewriter`, `POST /api/rewrite`(사진 + 지시문 → `{ prompt: 영어 지시문 }`).
-  - 요청마다 llama-server를 띄우고, 답을 받으면 끈다. GPU 메모리를 계속 잡고 있지 않게 하려는 것이다. 띄우는 방식은 기존 `server/analysis.js`와 같다.
+  - 처음에는 요청마다 llama-server를 띄우고 끄는 방식이었고, 웹에서 써본 뒤 상주 방식으로 바꿨다(아래 상주 전환). 띄우는 방식은 기존 `server/analysis.js`와 같지만 `--image-max-tokens`는 뺐다(아래 실제 모델 확인).
   - 시스템 프롬프트, temperature 0, max_tokens 256, 원본 이미지 바이트는 `scripts/rewrite_prompts.py`의 실험과 같게 맞췄다. 결과를 `notes/translations-qwen3vl*.json`과 비교할 수 있게 하기 위해서다.
   - 사용자가 결과를 프롬프트 칸에서 확인하고 고친 뒤 생성하는 흐름이라 `jobs.js`는 고치지 않았다.
 - GPU
@@ -327,8 +327,12 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
   - `package.json`의 test 스크립트가 없는 파일(`tests/web.test.js`)을 가리키고 있어서 `node --test "tests/*.test.js"`로 바꿨다. check 스크립트에 `server/rewrite.js`를 추가했다.
 - 정리: 실험 설정 json 27개를 `scripts/experiments/`로 옮기고, 이 경로를 쓰던 `scripts/run-experiments.mjs`와 `notes/edit-quality.md`를 고쳤다.
 
+- 실제 모델 확인: 실험 9개 케이스를 다시 돌리니 처음엔 2/9만 같았다. 옵션을 하나씩 더해 본 결과 analysis.js에서 가져온 `--image-max-tokens 2048`이 큰 사진(6000×4000)의 결과를 바꾸고 있었다. 빼고 나서 8/9가 같았다(남은 1개는 위치 설명 한 구절만 다름). 전체 시간은 작은 사진 5초, 큰 사진 25초, GPU 6번 최대 약 8GB. 시간대에 따라 5배 가까이 느려지는 때가 있었고 원인은 확인하지 못했다. 자세한 표는 `notes/rewrite-module.md`.
+- UI: 편집 프롬프트 아래에 "영어로 다시 쓰기" 버튼을 넣었다. 누르면 지시문이 영어로 바뀌고 원문이 아래에 표시되며, "원문으로 되돌리기"로 돌아갈 수 있다. 실행 기록에서 불러온 이미지는 서버 주소에서 이미지를 받아 보낸다.
+
+- 상주 전환: 웹에서 6000×4000 사진으로 써보니 54초가 걸렸다. 석사형 조언대로 llama-server를 웹 서버 시작 때 GPU 6번에 띄워두고 계속 쓰게 바꿨다. 첫 요청의 로딩(서버가 느릴 때 12초)이 없어졌고, 9개 케이스가 실험 결과와 9/9 같아졌다. 큰 사진은 여전히 23~30초 걸린다. 웹 서버가 떠 있는 동안 GPU 6번 약 8GB를 계속 잡는다.
+
 남은 일
-- [ ] 실제 모델로 실험 9개 케이스를 다시 돌려 `notes/translations-qwen3vl*.json`과 비교. 로딩 시간, 전체 시간, GPU 6번 VRAM 측정.
-- [ ] UI: "영어로 다시 쓰기" 버튼, 재작성 진행 로그를 생성 로그창에 표시.
+- [ ] 재작성 진행 로그를 생성 로그창에 표시.
 - [ ] 작업 기록에 원래 한국어 지시문 저장 (`jobs.js` 수정 필요).
-- [ ] 로딩 시간을 재본 뒤 llama-server 상주 여부 결정.
+- [ ] 큰 사진 처리 시간 줄이기(사진 크기를 줄였을 때 결과가 얼마나 바뀌는지 9개 케이스로 확인).

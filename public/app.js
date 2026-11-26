@@ -40,7 +40,7 @@ for (const element of all('[data-icon]')) element.innerHTML = icon(element.datas
 setupSidebar();
 setupTheme();
 
-const state = { models: [], history: [], resources: {}, activeJobId: null, displayJobId: null, main: null, references: [], sourceJobId: null, filter: 'all', openMenu: null, connected: false, creating: false, modelOverrides: {}, view: 'result' };
+const state = { models: [], history: [], resources: {}, activeJobId: null, displayJobId: null, main: null, references: [], sourceJobId: null, filter: 'all', openMenu: null, connected: false, creating: false, modelOverrides: {}, view: 'result', originalPrompt: null };
 const selectedProfile = () => state.models.find(model => model.id === $('#main-model').value)?.profile || MODEL_PROFILES['qwen-edit-2511'];
 let dialogAction;
 const maskEditor = new MaskEditor(mask => { clearMask(); state.mask = mask; renderImages(); });
@@ -316,6 +316,7 @@ function resetEditor() {
   $('#generation-form').reset();
   $('#main-file').value = ''; $('#reference-file').value = '';
   $('#prompt-count').textContent = '0 / 8,000'; $('#editor-message').textContent = '';
+  state.originalPrompt = null; $('#restore-prompt').hidden = true;
   renderModels(); renderImages(); renderPreview();
 }
 
@@ -383,6 +384,46 @@ $('#generation-form').addEventListener('submit', async event => {
 });
 
 $('#prompt').addEventListener('input', () => { $('#prompt-count').textContent = `${$('#prompt').value.length.toLocaleString()} / 8,000`; });
+function setPrompt(text) {
+  $('#prompt').value = text;
+  $('#prompt-count').textContent = `${text.length.toLocaleString()} / 8,000`;
+}
+function rewriteMessage(text, error = false) {
+  $('#rewrite-message').textContent = text;
+  $('#rewrite-message').classList.toggle('error', error);
+}
+$('#rewrite-prompt').addEventListener('click', async () => {
+  const prompt = $('#prompt').value.trim();
+  if (!state.main) return rewriteMessage('먼저 메인 이미지를 선택하세요.', true);
+  if (!prompt) return rewriteMessage('편집 프롬프트를 먼저 입력하세요.', true);
+  const button = $('#rewrite-prompt');
+  button.disabled = true; button.textContent = '영어로 바꾸는 중';
+  rewriteMessage('재작성 모델을 띄우고 사진을 보는 중입니다. 보통 10초 안팎 걸립니다.');
+  const started = Date.now();
+  try {
+    // A main image reused from history has no local file, only a server URL.
+    const image = state.main.uploadFile || await (await fetch(state.main.url)).blob();
+    const form = new FormData();
+    form.append('prompt', prompt);
+    form.append('image', image, state.main.originalName || 'image');
+    const { prompt: english } = await api('/api/rewrite', { method: 'POST', body: form });
+    state.originalPrompt = prompt;
+    setPrompt(english);
+    $('#restore-prompt').hidden = false;
+    rewriteMessage(`영어로 바꿨습니다 (${Math.round((Date.now() - started) / 1000)}초). 원문: ${prompt}`);
+  } catch (error) {
+    rewriteMessage(error.message, true);
+  } finally {
+    button.disabled = false; button.textContent = '영어로 다시 쓰기';
+  }
+});
+$('#restore-prompt').addEventListener('click', () => {
+  if (state.originalPrompt === null) return;
+  setPrompt(state.originalPrompt);
+  state.originalPrompt = null;
+  $('#restore-prompt').hidden = true;
+  rewriteMessage('원문으로 되돌렸습니다.');
+});
 function applyProfileDefaults() {
   const profile = selectedProfile();
   $('#steps').value = profile.steps;
