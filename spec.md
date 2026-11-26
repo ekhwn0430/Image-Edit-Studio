@@ -110,47 +110,48 @@ cp build/bin/sd-cli build/bin/sd-server /BiO/hwan/Image-Edit-Studio/runtime/cuda
 
 ### 메모 / 남은 일
 
-- [x] stable-diffusion.cpp CUDA 빌드 후 `runtime/cuda/`에 복사 (`--list-devices`는 GPU 인식 실패로 미확인, 12번 참고)
-- [ ] 256×256 / 512×512로 실제 생성 1회 검증
+- [x] stable-diffusion.cpp CUDA 빌드 후 `runtime/cuda/`에 복사 (`--list-devices`는 GPU 인식 실패로 미확인, 11-10의 2번 참고)
+- [x] 256×256 / 512×512로 실제 생성 1회 검증 (11-12의 1~2번)
 - [x] 보조 모델 3개 SHA256 검증
 - [x] 메인 모델 다운로드 완료 후 SHA256 검증
-- [ ] `tests/` 폴더를 Windows PC에서 가져와 `npm test`
-- [ ] (선택) 이미지 분석 기능: llama.cpp `llama-server`를 Linux에서 빌드해 `runtime/analysis/llama-server`에 배치
+- [ ] `tests/` 폴더를 Windows PC에서 가져와 `npm test` (원래 `tests/`는 작성자가 `.gitignore`로 뺀 것. 재작성 모듈 테스트는 11-26의 1번에서 새로 만듦)
+- [x] (선택) 이미지 분석 기능: llama.cpp `llama-server`를 Linux에서 빌드해 `runtime/analysis/llama-server`에 배치 (11-26의 1번에서 링크. 분석 기능 자체는 아직 안 돌려봄)
 - [ ] (선택) FLUX.2 Klein / Qwen 2.1 Turbo 모델 다운로드
 - 참고: `server/models.js`의 `normalize()`가 경로를 소문자로 비교한다(Windows 가정). Linux에서는 대소문자만 다른 두 파일을 같은 파일로 볼 수 있다. 지금 파일명들로는 문제없다.
 - 참고: TITAN Xp는 12GB라 README 기준(16GB)보다 작다. 처음에는 512×512로 시작하고 CPU offload에 의존한다.
 
 ## 2026-11-09 (이어서, Remote Control 세션)
 
-### 8. stable-diffusion.cpp 소스 고정 — 완료
+### 1. stable-diffusion.cpp 소스 고정 — 완료
 
 - `/BiO/hwan/sdcpp`를 `984eb06`(README 기준 커밋)으로 checkout, 서브모듈(ggml, examples/server/frontend) 갱신.
 - 원칙: 연구실 공용 서버이므로 sudo/시스템 패키지 설치 없이 사용자 폴더 안에서만 작업, 빌드는 `nice -n 19`, `-j 8`로 제한.
 - sd-server 웹 프런트엔드는 앱이 자체 UI를 쓰므로 빌드하지 않는다(`-DSD_SERVER_BUILD_FRONTEND=OFF`, pnpm 불필요).
 - cmake 설정 단계는 자동 모드 권한 분류기에 다시 막혔다(외부 코드 빌드). 사용자가 직접 실행해야 한다.
 
-### 9. 연구실 Git 원격 연결 해제 — 완료
+### 2. 연구실 Git 원격 연결 해제 — 완료
 
 - 연구실 저장소에 실수로 push하지 않도록 `git remote remove origin` 실행(로컬 설정만 변경, 서버 저장소는 그대로).
 - 원래 원격: `http://10.80.76.169:3000/BADA/Image-Edit-Studio.git`
 - 다시 연결하려면: `git remote add origin http://10.80.76.169:3000/BADA/Image-Edit-Studio.git`
 
-### 10. Git 관리 완전 해제 — 완료
+### 3. Git 관리 완전 해제 — 완료
 
 - VS Code에 Git 표시(M/U)가 남아 불안하다는 요청으로 `.git` 폴더를 프로젝트 밖으로 이동했다(삭제 아님).
 - 이동 위치: `/BiO/hwan/Image-Edit-Studio.git-backup` (커밋 이력 `b438485` 포함)
 - 이제 이 폴더는 Git 저장소가 아니므로 commit/push 자체가 불가능하다.
 - 되돌리려면: `mv /BiO/hwan/Image-Edit-Studio.git-backup /BiO/hwan/Image-Edit-Studio/.git`
+- 이후(11-21) 개인 GitHub 비공개 저장소로 git을 새로 연결했다. 첫 커밋 `999168d`가 연구실 코드 기준점이고, 연구실 원격은 연결하지 않았다.
 
 ## 2026-11-10
 
-### 11. stable-diffusion.cpp CUDA 빌드 — 완료
+### 1. stable-diffusion.cpp CUDA 빌드 — 완료
 
 - 프로젝트 `.claude/settings.local.json`에 cmake 명령 두 개만 허용 규칙으로 추가해 자동 모드 차단을 풀었다.
 - `cmake -B build -DSD_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=61 -DCMAKE_BUILD_TYPE=Release -DSD_SERVER_BUILD_FRONTEND=OFF` 후 `nice -n 19 cmake --build build -j 8`. 약 10분, 오류 없음. 로그는 `/BiO/hwan/sdcpp/build.log`.
 - `sd-cli`, `sd-server`를 `runtime/cuda/`에 복사했다. 바이너리 이름은 README와 같다.
 
-### 12. GPU 인식 실패 — 진단 중, 관리자 확인 필요
+### 2. GPU 인식 실패 — 진단 중, 관리자 확인 필요
 
 증상: `runtime/cuda/sd-cli --list-devices`가 `ggml_cuda_init: failed to initialize CUDA: invalid device ordinal`을 내고 CPU만 보여준다.
 
@@ -172,7 +173,7 @@ cp build/bin/sd-cli build/bin/sd-server /BiO/hwan/Image-Edit-Studio/runtime/cuda
 - 일반 사용자 프로세스에서 `cuInit`이 101로 실패, CUDA를 전혀 쓸 수 없음
 - `dmesg`의 Xid 79(fallen off the bus) 여부 확인 요청
 
-### 13. Vulkan 대안 확인 — 실패
+### 3. Vulkan 대안 확인 — 실패
 
 CUDA를 거치지 않는 Vulkan으로 남은 7장을 쓸 수 있는지 확인했다.
 
@@ -190,7 +191,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
 
 ## 2026-11-12
 
-### 14. GPU 고장 원인 확정, 이후 복구됨
+### 1. GPU 고장 원인 확정, 이후 복구됨
 
 - 서버가 재부팅됐지만(커널 5.15.0-187 → 203) 상태는 그대로였다. `88:00.0`은 여전히 `rev ff`이고, 일반 계정의 `cuInit`은 101, SAVA 환경 torch도 `cuda.is_available()=False`였다.
 - gpustat에 GPU마다 105MB가 찍혀 사용 중인 것처럼 보였지만, `nvidia-smi -q`로 보면 이 값은 드라이버 예약분(Reserved)이고 실제 사용량은 0이다. gpustat은 예약분을 used에 합쳐서 보여준다.
@@ -204,7 +205,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
 - 같은 날 09:4x에 다시 확인하니 `cuInit`이 0을 돌려주고 장치 7개가 잡혔다. `88:00.0`은 여전히 `rev ff`라 무엇이 바뀌었는지는 확인하지 못했다.
 - `CUDA_VISIBLE_DEVICES=0`으로 sd-cli가 TITAN Xp 12GB를 인식했고, 웹앱 스탠바이 모드로 Qwen Edit 2511 세트를 GPU 0번에 로드했다(로드와 워밍업 약 42초).
 
-### 15. 생성 속도 문제, GPU 2장 분할로 완화
+### 2. 생성 속도 문제, GPU 2장 분할로 완화
 
 - GPU 1장(0번)으로 생성하면 512×512 기준 스텝당 100~200초가 걸렸다. 20스텝이면 한 장에 40분이 넘는다. 이 동안 GPU 사용률은 0~2%였고, 작업 스레드는 대부분 NVIDIA 드라이버 내부 잠금(`os_acquire_rwlock_read`)에서 대기했다.
 - 웹앱의 nvidia-smi 조회(2초 간격)와 gpustat을 끄고 sd-cli만 돌려도 똑같이 느렸다. 그래서 조회 프로그램은 원인이 아니다. 고장난 `88:00.0` 카드와 관련된 드라이버 문제로 추정하지만, 확인하지는 못했다.
@@ -215,7 +216,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
 
 자세한 표와 판정 기준은 `notes/edit-quality.md`, 아이디어 흐름은 `notes/idea.md`. 결과 이미지는 `data/jobs/<가설>/<조건>/`.
 
-### 16. 가설 실험 1차 (11-12 ~ 11-13)
+### 1. 가설 실험 1차 (11-12 ~ 11-13)
 
 - 가설: H1 한국어라서 못 따른다 / H2 지우기와 추가를 나누면 낫다 / H3 CFG·스텝을 올리면 낫다 / H4 단어나 위치 표현을 바꾸면 낫다.
 - 실험: 변기 사진(0172)에 22개 조건, 결론에 쓸 7개 조건은 시드 4개로 반복.
@@ -224,7 +225,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
   - H2 부분 채택. 나누면 지워지지만 단계마다 원본에서 멀어지고, 먼저 지우면 화단 위치를 못 잡는다.
   - H3, H4 기각. 한국어인 이상 설정이나 단어를 바꿔도 안 지워진다.
 
-### 17. 지시문 변환 모델 (11-13 ~ 11-16)
+### 2. 지시문 변환 모델 (11-13 ~ 11-16)
 
 - 가설: 한국어 지시를 앞 단계에서 영어로 바꿔 넣으면 사람이 쓴 영어 지시만큼 된다.
 - 실험: Seed-X-PPO-7B(번역 전용), Qwen2.5-VL-7B, Qwen3-VL-8B(사진을 보고 재작성)로 변환해 같은 사진·시드로 편집.
@@ -234,7 +235,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
   - Qwen3-VL-8B 재작성은 세 지시 모두 4/4, 원본 유지도 가장 좋음.
   - Qwen3-VL-8B로 확정(Apache 2.0, 이미 받아둔 파일). 웹앱 연결은 아직.
 
-### 18. 다른 사진으로 일반화 확인 (11-16)
+### 3. 다른 사진으로 일반화 확인 (11-16)
 
 - 가설: Qwen3-VL 재작성 효과가 변기 사진에만 맞은 게 아니다.
 - 실험: example1에서 무작위 6장, 지시 종류도 무작위(지우기/추가/지우기+추가/바꾸기). 한국어 그대로 vs Qwen3 재작성, 시드 2개.
@@ -242,7 +243,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
   - 지우기는 한국어 0/6, Qwen3 6/6. 추가는 둘 다 잘 됨.
   - 부분 바꾸기는 범위를 못 지키고, 지우기+추가에서는 추가가 빠짐. 지울 물체 옆 물체가 같이 사라지는 부작용도 있음.
 
-### 19. 야간 실험: 자동 마스크, 미리 채우기, 단계 분리 (11-16 밤 ~ 11-17)
+### 4. 야간 실험: 자동 마스크, 미리 채우기, 단계 분리 (11-16 밤 ~ 11-17)
 
 - 가설
   - H5: 대상 위치를 박스로 잡아 그 영역만 편집하면 다른 곳이 안 바뀐다.
@@ -255,7 +256,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
   - H2 보완: 수건걸이 0/4 → 2/4로 조금 나아졌지만 H5보다 못하고, 과제 원문은 한 번에 하는 쪽이 나음.
   - 일반화 4시드: 지우기 한국어 1/12, Qwen3 12/12.
 
-### 20. H5 보완: 경계와 가늘고 긴 영역 (11-17)
+### 5. H5 보완: 경계와 가늘고 긴 영역 (11-17)
 
 - 가설
   - 가늘고 긴 영역(복도 문)이 실패하는 건 잘라낸 조각에 맥락이 부족해서다.
@@ -269,7 +270,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
   - 전체 편집 결과 붙이기: 복도·변기는 가장 자연스럽지만, 전체 편집이 실패한 곳(주방 질감, 수건걸이)은 그대로 따라옴.
   - 줄눈 원인 확인: 지시문에서 "tiled"를 빼고 새 줄눈을 금지해도 영역 편집과 전체 편집 모두 줄눈이 남음. 지시문 탓이 아님(기각).
 
-### 21. 넓혀 자르기 일반화 (11-17 저녁)
+### 6. 넓혀 자르기 일반화 (11-17 저녁)
 
 - 가설: 잘라낸 영역이 가늘 때 넓혀 자르면 다른 사진에서도 낫다.
 - 변기·주방은 잘라낸 영역이 원래 거의 정사각형이라 규칙이 걸리지 않음. 규칙이 걸리는 세면대와 새 사진 5장으로 넓힘/안 넓힘을 4시드씩 비교했다.
@@ -280,7 +281,7 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
   - 소파는 양쪽 다 실패. 박스가 엉뚱한 곳이라 박스 잡기 문제.
 - 결론: 채택 후보. 부드러운 경계와 함께 본 서버 코드에 넣는 걸 제안할 예정.
 
-### 22. 지시 종류별 방식 비교 (11-17 저녁)
+### 7. 지시 종류별 방식 비교 (11-17 저녁)
 
 - 가설: 지시 종류마다 전체 편집과 자동 마스크 중 맞는 방식이 다르다.
 - 실험: 새 사진 8장, 지시 종류 4가지를 2장씩. 같은 지시를 두 방식으로 4시드씩.
@@ -290,10 +291,44 @@ VK_ICD_FILENAMES=/etc/vulkan/icd.d/nvidia_icd.json vulkaninfo --summary
   - 재작성 오류 1건(책상 지시를 "창문 지우고 책상"으로)과 추가 박스 문제 2건(얇은 화분 박스, 엉뚱한 소파 박스)이 나옴.
 - 결론: 기본은 자동 마스크, 떨어진 빈 공간에 추가하거나 큰 면을 지울 때는 전체 편집이라는 규칙 후보. 8장이라 아직 근거가 약함.
 
-### 23. LaMa 인페인팅으로 지우기 (11-18)
+### 8. LaMa 인페인팅으로 지우기 (11-18)
 
 - 가설: 지우기만 하는 영역은 인페인팅 모델(LaMa)로 채우면 줄눈·경계·박스 밖 변화가 없다.
 - 실험: big-lama(TorchScript, Apache 2.0)를 받아 `scripts/lama_fill.py`로 지우기 5장(변기, 복도 문, 주방 후드, 에어컨, 미닫이문)을 채웠다. TITAN Xp는 현재 torch가 지원하지 않아 CPU로 돌렸고 5장에 25초.
 - 결과: 평평한 면은 경계·줄눈 없이 가장 깔끔했다. 변기 줄눈도 없어졌다. 그림자 진 큰 구멍은 어둡게 뭉개지고, 수납장 같은 구조는 흐릿했다.
 - 고친 버그: 덧댄 부분을 검정으로 채워서 사진 가장자리 박스에 검은 번짐이 생김. 가장자리 복사로 수정.
 - 결론: 평평한 면 지우기는 LaMa로 하는 걸 채택 후보로. 가중치 학습 데이터(Places365) 이용 조건은 선생님께 여쭤볼 것.
+
+## 2026-11-26
+
+### 1. 지시문 재작성 모듈 서버 연결
+
+11-13~11-16 실험(편집 품질 실험 요약 2번)에서 정한 Qwen3-VL-8B 재작성을 웹앱 서버 기능으로 넣었다. 이번에는 서버 쪽만 만들었고 UI 버튼은 아직이다. 입력, 출력, 실패 케이스는 `notes/rewrite-module.md`에 정리했다.
+
+- 구조
+  - `server/rewrite.js`의 `PromptRewriter`, `POST /api/rewrite`(사진 + 지시문 → `{ prompt: 영어 지시문 }`).
+  - 요청마다 llama-server를 띄우고, 답을 받으면 끈다. GPU 메모리를 계속 잡고 있지 않게 하려는 것이다. 띄우는 방식은 기존 `server/analysis.js`와 같다.
+  - 시스템 프롬프트, temperature 0, max_tokens 256, 원본 이미지 바이트는 `scripts/rewrite_prompts.py`의 실험과 같게 맞췄다. 결과를 `notes/translations-qwen3vl*.json`과 비교할 수 있게 하기 위해서다.
+  - 사용자가 결과를 프롬프트 칸에서 확인하고 고친 뒤 생성하는 흐름이라 `jobs.js`는 고치지 않았다.
+- GPU
+  - `config.json`에 `rewriteGpu: "6"`을 추가했다.
+  - `start-web.sh`가 앱 전체에 `CUDA_VISIBLE_DEVICES`(생성용 0, 1번)를 걸기 때문에, llama-server를 띄울 때 이 값을 6으로 덮어쓴다.
+  - `CUDA_VISIBLE_DEVICES=6`에서 `llama-server --list-devices`가 장치 1개(TITAN Xp 12GB)만 보이는 것을 확인했다.
+  - 생성과 GPU가 다르므로 생성이나 분석 중에도 재작성을 막지 않는다. 재작성끼리만 한 번에 하나씩 돈다.
+- 오류 응답
+  - llama-server 쪽 실패(로딩 중 종료, 로딩 3분 초과, 오류 응답, 256토큰 잘림, 빈 결과)는 502로 보낸다.
+  - 앱의 오류 처리기는 500이면 메시지를 "서버 처리 중 오류"로 바꿔버려서, GPU 메모리 부족 같은 로그 끝부분이 사용자에게 보이도록 구분했다.
+- llama-server
+  - `runtime/analysis/llama-server` → `/BiO/hwan/llama.cpp/build/bin/llama-server` 심볼릭 링크(`runtime/`은 gitignore 대상).
+  - CUDA 빌드이고 라이브러리 경로가 절대 경로(RUNPATH)라 링크로 실행해도 된다.
+- 테스트
+  - `tests/rewrite.test.js`(node 내장 `node:test`), `npm test` 14개 통과.
+  - 실제 모델 대신 가짜 llama-server가 넘겨받은 포트에 작은 HTTP 서버를 띄워 응답한다. 요청 본문, GPU 지정, 502/409/400 처리, 임시 업로드 삭제를 확인한다.
+  - `package.json`의 test 스크립트가 없는 파일(`tests/web.test.js`)을 가리키고 있어서 `node --test "tests/*.test.js"`로 바꿨다. check 스크립트에 `server/rewrite.js`를 추가했다.
+- 정리: 실험 설정 json 27개를 `scripts/experiments/`로 옮기고, 이 경로를 쓰던 `scripts/run-experiments.mjs`와 `notes/edit-quality.md`를 고쳤다.
+
+남은 일
+- [ ] 실제 모델로 실험 9개 케이스를 다시 돌려 `notes/translations-qwen3vl*.json`과 비교. 로딩 시간, 전체 시간, GPU 6번 VRAM 측정.
+- [ ] UI: "영어로 다시 쓰기" 버튼, 재작성 진행 로그를 생성 로그창에 표시.
+- [ ] 작업 기록에 원래 한국어 지시문 저장 (`jobs.js` 수정 필요).
+- [ ] 로딩 시간을 재본 뒤 llama-server 상주 여부 결정.

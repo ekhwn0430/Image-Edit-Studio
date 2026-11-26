@@ -1,5 +1,5 @@
 // Runs edit experiments through the web app's /api/jobs so results reflect the real pipeline.
-// Usage (project root, web app running): node scripts/run-experiments.mjs scripts/experiments.json [E0 E2 ...]
+// Usage (project root, web app running): node scripts/run-experiments.mjs scripts/experiments/experiments.json [E0 E2 ...]
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -121,7 +121,7 @@ async function runOne(setup, run, seed) {
 
 async function main() {
   const [setupPath, ...only] = process.argv.slice(2);
-  if (!setupPath) throw new Error('실험 설정 파일을 지정하세요. 예: node scripts/run-experiments.mjs scripts/experiments.json E0 E2');
+  if (!setupPath) throw new Error('실험 설정 파일을 지정하세요. 예: node scripts/run-experiments.mjs scripts/experiments/experiments.json E0 E2');
   const setup = JSON.parse(await fsp.readFile(setupPath, 'utf8'));
   const runs = only.length ? setup.runs.filter(run => only.includes(run.id)) : setup.runs;
   const missing = only.filter(id => !setup.runs.some(run => run.id === id));

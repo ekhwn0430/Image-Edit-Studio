@@ -97,7 +97,7 @@ H1이 참으로 나오면 한국어 지시문을 영어나 중국어로 바꿔 �
 
 ## 결과
 
-2026-11-12 `scripts/experiments-hypotheses.json`(22개 조건, 시드 42, 512×768, 20스텝, 전체 이미지 편집)을 자동 실행했다. 이어서 결론에 쓰는 7개 조건에 시드 7, 123, 2026을 추가했다(`scripts/experiments-seeds-321x.json`). 결과는 `data/jobs/<가설>/<조건 ID>/`(output_s<시드>[_p<단계>].png, condition.json), 전체 표는 `notes/experiments.csv`. 기준선 3개(`baseline/`)는 웹 UI 결과를 복사했다.
+2026-11-12 `scripts/experiments/experiments-hypotheses.json`(22개 조건, 시드 42, 512×768, 20스텝, 전체 이미지 편집)을 자동 실행했다. 이어서 결론에 쓰는 7개 조건에 시드 7, 123, 2026을 추가했다(`scripts/experiments/experiments-seeds-321x.json`). 결과는 `data/jobs/<가설>/<조건 ID>/`(output_s<시드>[_p<단계>].png, condition.json), 전체 표는 `notes/experiments.csv`. 기준선 3개(`baseline/`)는 웹 UI 결과를 복사했다.
 
 판정은 확대 크롭을 눈으로 봤다. O 지워짐, △ 흔적 남음, X 남음 또는 다른 물체로 바뀜. MAE는 변기·휴지걸이 주변 사각형을 뺀 나머지 영역의 원본 대비 평균 밝기 차이(0~255, 낮을수록 원본 유지)로, 원본을 512×768로 줄여 비교했다.
 
@@ -407,11 +407,11 @@ H1이 참으로 나오면 한국어 지시문을 영어나 중국어로 바꿔 �
 
 ```bash
 ./start-web.sh                       # 다른 터미널(tmux)에서 웹앱 실행
-node scripts/run-experiments.mjs scripts/experiments.json          # 전체
-node scripts/run-experiments.mjs scripts/experiments.json E0 E2    # 일부만
+node scripts/run-experiments.mjs scripts/experiments/experiments.json          # 전체
+node scripts/run-experiments.mjs scripts/experiments/experiments.json E0 E2    # 일부만
 ```
 
-- 조건은 `scripts/experiments.json`에 둔다. `prompt`가 배열이면 단계 분리 실험이고, 2단계부터는 앞 단계 결과를 입력으로 쓴다. `mask`는 투명 배경 PNG(칠한 부분이 수정 영역).
+- 조건은 `scripts/experiments/experiments.json`에 둔다. `prompt`가 배열이면 단계 분리 실험이고, 2단계부터는 앞 단계 결과를 입력으로 쓴다. `mask`는 투명 배경 PNG(칠한 부분이 수정 영역).
 - 결과 이미지는 `data/jobs/<가설>/<ID>/output_s<시드>[_p<단계>].png`, 조건과 소요 시간은 `notes/experiments.csv`에 한 줄씩 쌓인다. 판정 칸(toilet_gone 등)은 사람이 채운다.
 - E4(마스크)는 마스크 파일이 아직 없어 설정에서 뺐다. 웹 UI 브러시로 변기·휴지걸이를 칠해 만들거나, 좌표로 사각형 마스크를 만들어 추가한다.
 - GPU 없이 가짜 엔진으로 검증: 단일 실행, 2단계 실행(2단계 입력이 1단계 결과인지), cfg 6 전달, 마스크 모드(cfg 4, 496×768 잘라낸 입력, 4000×6000 합성 결과), 서버 미실행·없는 ID 오류 메시지까지 확인했다. 실제 생성 품질은 GPU 복구 후 확인한다.

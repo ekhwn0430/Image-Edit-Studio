@@ -10,8 +10,8 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test": "node --test tests/web.test.js",
-    "check": "node --check server/index.js && node --check server/app.js && node --check server/models.js && node --check server/jobs.js && node --check server/engine.js && node --check server/analysis.js && node --check server/resources.js && node --check server/region-edit.js && node --check public/app.js && node --check public/analysis.js && node --check public/analysis-history.js && node --check public/mask-editor.js && node --check public/sidebar.js && node --check public/theme.js && node --check public/size-options.js && node --check public/model-profiles.js"
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "node --check server/index.js && node --check server/app.js && node --check server/models.js && node --check server/jobs.js && node --check server/engine.js && node --check server/analysis.js && node --check server/rewrite.js && node --check server/resources.js && node --check server/region-edit.js && node --check public/app.js && node --check public/analysis.js && node --check public/analysis-history.js && node --check public/mask-editor.js && node --check public/sidebar.js && node --check public/theme.js && node --check public/size-options.js && node --check public/model-profiles.js"
   },
   "dependencies": {
     "express": "5.3.0",

@@ -9,11 +9,12 @@ import { JobManager } from './jobs.js';
 import { ResourceMonitor } from './resources.js';
 import { EngineManager } from './engine.js';
 import { ImageAnalysis } from './analysis.js';
+import { PromptRewriter } from './rewrite.js';
 import { fail } from './storage.js';
 
 const publicDirectory = fileURLToPath(new URL('../public', import.meta.url));
 
-export async function createApp({ root, configPath, spawnEngine, spawnServer, spawnAnalysis, monitor = true }) {
+export async function createApp({ root, configPath, spawnEngine, spawnServer, spawnAnalysis, spawnRewrite, monitor = true }) {
   const app = express();
   app.disable('x-powered-by');
   const clients = new Set();
@@ -27,12 +28,14 @@ export async function createApp({ root, configPath, spawnEngine, spawnServer, sp
   const engine = new EngineManager(root, library, publish, spawnServer);
   const jobs = new JobManager(root, library, publish, spawnEngine, engine);
   const analysis = new ImageAnalysis(root, library, publish, spawnAnalysis);
+  const rewriter = new PromptRewriter(root, library, spawnRewrite);
   const resources = new ResourceMonitor(value => publish('resources', value));
   if (monitor) resources.start();
   const tempDirectory = path.join(root, 'data', 'uploads');
   fs.mkdirSync(tempDirectory, { recursive: true });
   const upload = multer({ dest: tempDirectory, limits: { fileSize: 20 * 1024 * 1024, files: 4, fields: 20, fieldSize: 40000 }, preservePath: false }).fields([{ name: 'mainImage', maxCount: 1 }, { name: 'referenceImages', maxCount: 2 }, { name: 'editMask', maxCount: 1 }]);
   const analysisUpload = multer({ dest: tempDirectory, limits: { fileSize: 20 * 1024 * 1024, files: 1, fields: 1, fieldSize: 1000 } }).single('image');
+  const rewriteUpload = multer({ dest: tempDirectory, limits: { fileSize: 20 * 1024 * 1024, files: 1, fields: 1, fieldSize: 40000 } }).single('image');
 
   app.use((req, res, next) => {
     const host = (req.headers.host || '').toLowerCase();
@@ -63,6 +66,16 @@ export async function createApp({ root, configPath, spawnEngine, spawnServer, sp
         if (error) throw error;
         if (jobs.busy || engine.session) throw fail(409, '생성 모델을 중지한 뒤 분석하세요.');
         res.status(202).json(await analysis.start(req.file, req.body.region));
+      } catch (issue) { next(issue); }
+      finally { if (req.file) await fsp.rm(req.file.path, { force: true }).catch(() => {}); }
+    });
+  });
+  // Runs on its own GPU (config rewriteGpu), so it does not wait for generation or analysis.
+  app.post('/api/rewrite', (req, res, next) => {
+    rewriteUpload(req, res, async error => {
+      try {
+        if (error) throw error;
+        res.json({ prompt: await rewriter.rewrite(req.file, req.body.prompt) });
       } catch (issue) { next(issue); }
       finally { if (req.file) await fsp.rm(req.file.path, { force: true }).catch(() => {}); }
     });
@@ -134,5 +147,5 @@ export async function createApp({ root, configPath, spawnEngine, spawnServer, sp
     if (status === 500) console.error(error);
     res.status(status).json({ error: message });
   });
-  return { app, jobs, library, resources, engine, analysis, close() { resources.stop(); jobs.stop(); engine.close(); analysis.close(); for (const client of clients) client.end(); } };
+  return { app, jobs, library, resources, engine, analysis, rewriter, close() { resources.stop(); jobs.stop(); engine.close(); analysis.close(); rewriter.close(); for (const client of clients) client.end(); } };
 }

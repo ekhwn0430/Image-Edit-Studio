@@ -1,6 +1,7 @@
 {
   "engine": "runtime/cuda/sd-cli",
   "backend": "diffusion=cuda0&cuda1,te=cuda1,vae=cuda1",
+  "rewriteGpu": "6",
   "model": "/BiO/hwan/Image-Edit-Studio/models/qwen-image-edit-2511-Q4_K_S.gguf",
   "vae": "/BiO/hwan/Image-Edit-Studio/models/qwen_image_vae.safetensors",
   "text_encoder": "/BiO/hwan/Image-Edit-Studio/models/Qwen2.5-VL-7B-Instruct.Q4_K_M.gguf",
