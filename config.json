@@ -2,10 +2,10 @@
   "engine": "runtime/cuda/sd-cli",
   "backend": "diffusion=cuda0&cuda1,te=cuda1,vae=cuda1",
   "rewriteGpu": "6",
-  "model": "/BiO/hwan/Image-Edit-Studio/models/qwen-image-2.1-turbo-Q4_K_M.gguf",
-  "vae": "/BiO/hwan/Image-Edit-Studio/models/qwen_image_2.1_vae_bf16.safetensors",
-  "text_encoder": "/BiO/hwan/Image-Edit-Studio/models/Qwen3VL-8B-Instruct-Q4_K_M.gguf",
-  "vision_encoder": "/BiO/hwan/Image-Edit-Studio/models/mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+  "model": "/BiO/hwan/Image-Edit-Studio/models/qwen-image-edit-2511-Q4_K_S.gguf",
+  "vae": "/BiO/hwan/Image-Edit-Studio/models/qwen_image_vae.safetensors",
+  "text_encoder": "/BiO/hwan/Image-Edit-Studio/models/Qwen2.5-VL-7B-Instruct.Q4_K_M.gguf",
+  "vision_encoder": "/BiO/hwan/Image-Edit-Studio/models/Qwen2.5-VL-7B-Instruct.mmproj-Q8_0.gguf",
   "modelProfiles": {
     "qwen-edit-2511": {
       "model": "/BiO/hwan/Image-Edit-Studio/models/qwen-image-edit-2511-Q4_K_S.gguf",
@@ -16,7 +16,7 @@
     "flux2-klein-9b": {
       "model": "/BiO/hwan/Image-Edit-Studio/models/flux-2-klein-9b-Q4_K_M.gguf",
       "vae": "/BiO/hwan/Image-Edit-Studio/models/flux2_vae.safetensors",
-      "text_encoder": "",
+      "text_encoder": "/BiO/hwan/Image-Edit-Studio/models/Qwen3-8B-Q4_K_M.gguf",
       "vision_encoder": ""
     },
     "qwen21-turbo": {
