@@ -4,6 +4,8 @@ import path from 'node:path';
 import net from 'node:net';
 import { spawn } from 'node:child_process';
 
+import sharp from 'sharp';
+
 import { fail } from './storage.js';
 import { imageExtension } from './jobs.js';
 
@@ -18,6 +20,17 @@ export const REWRITE_SYSTEM =
     ' Rules: only remove or add what the user asked for. ' +
     'A removed area is filled with the surrounding surfaces only, never with a new object, unless the user asked for that. ' +
     'If the user said where to add an object, keep that place. If not, choose one natural spot in the open area and name it.';
+
+// Same text as GROUND_SYSTEM in scripts/ground_boxes.py, so boxes can be compared with notes/boxes-qwen3vl*.json.
+export const GROUND_SYSTEM =
+    'You locate objects in a photo for an image editing tool. Read the user\'s editing request, find every object ' +
+    'it asks to remove or replace, and output only a JSON list like ' +
+    '[{"label": "toilet", "bbox_2d": [x1, y1, x2, y2]}] with coordinates on a 0-1000 grid relative to the image. ' +
+    'Include the whole object with its shadow and fittings. ' +
+    'For each object the request adds, also output a box for the area it will occupy once added, ' +
+    'with a label starting with "add: ". Output nothing else.';
+const GRID = 1000;
+const GROUND_SIZE = 768;  // long side the box experiments sent
 
 const MIME = { '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.bmp': 'image/bmp' }
 const LOAD_TIMEOUT = 180000; // 3분
@@ -43,6 +56,48 @@ export function rewriteResult(reply) {
     const text = choice?.message?.content?.trim();
     if (!text) throw new Error('재작성 결과가 비어 있습니다. 모델 파일과 llama-server 로그를 확인하세요.');
     return text;
+}
+
+/** Chat body asking for boxes; the photo is shrunk like the experiments (long side 768, JPEG 92). */
+export async function groundRequest(image, prompt) {
+    imageExtension(image);
+    let jpeg;
+    try {
+        jpeg = await sharp(image).rotate().resize(GROUND_SIZE, GROUND_SIZE, { fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 92 }).toBuffer();
+    } catch (error) {
+        throw fail(400, `이미지를 읽을 수 없습니다 (${error.message}). 파일이 손상되지 않았는지 확인하세요.`);
+    }
+    return {
+        messages: [
+            { role: 'system', content: GROUND_SYSTEM },
+            { role: 'user', content: [{ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${jpeg.toString('base64')}` } }, { type: 'text', text: prompt }] }
+        ],
+        temperature: 0,
+        max_tokens: 256,
+    };
+}
+
+/** Boxes on the 0-1000 grid from the model's JSON list; malformed boxes are dropped, out-of-range values clamped. */
+export function groundResult(reply) {
+    const choice = reply.choices?.[0];
+    if (choice?.finish_reason === 'length') throw new Error('박스 결과가 256토큰에서 잘렸습니다. 물체가 너무 많으면 지시를 나눠서 다시 시도하세요.');
+    const text = choice?.message?.content ?? '';
+    const start = text.indexOf('['), end = text.lastIndexOf(']');
+    let items;
+    try {
+        items = JSON.parse(text.slice(start, end + 1));
+    } catch {
+        items = null;
+    }
+    if (start < 0 || !Array.isArray(items)) throw new Error(`박스 결과에서 JSON 목록을 찾지 못했습니다. 모델 답: ${text.slice(0, 200)}`);
+    const clamp = value => Math.min(GRID, Math.max(0, value));
+    return items.flatMap(item => {
+        const values = item?.bbox_2d;
+        if (!Array.isArray(values) || values.length !== 4 || !values.every(Number.isFinite)) return [];
+        const box = values.map(clamp);
+        if (box[0] >= box[2] || box[1] >= box[3]) return [];
+        return [{ label: String(item.label ?? ''), box }];
+    });
 }
 
 async function freePort() {
@@ -145,14 +200,24 @@ export class PromptRewriter {
     }
 
     /** Rewrites an edit request in any language into one English instruction for the given photo. */
-    async rewrite(file, prompt) {
-        if (this.busy) throw fail(409, '지시문 재작성이 진행 중입니다.');
-        if (!file) throw fail(400, '재작성할 이미지를 선택하세요.');
+    rewrite(file, prompt) {
+        return this.ask(file, prompt, rewriteRequest, rewriteResult);
+    }
+
+    /** Boxes (0-1000 grid) around what the request removes and where it adds things. */
+    ground(file, prompt) {
+        return this.ask(file, prompt, groundRequest, groundResult);
+    }
+
+    // Rewrite and box requests share one llama-server slot, so only one runs at a time.
+    async ask(file, prompt, buildBody, readReply) {
+        if (this.busy) throw fail(409, '지시문 재작성이나 영역 찾기가 진행 중입니다.');
+        if (!file) throw fail(400, '이미지를 선택하세요.');
         prompt = String(prompt ?? '').trim();
         if (!prompt || prompt.length > 8000) throw fail(400, '편집 지시문은 1~8,000자로 입력하세요.');
         this.busy = true;
         try {
-            const body = rewriteRequest(await fsp.readFile(file.path), prompt);
+            const body = await buildBody(await fsp.readFile(file.path), prompt);
             await this.start();
             let response;
             try {
@@ -166,8 +231,8 @@ export class PromptRewriter {
                 throw new Error(`llama-server가 응답하지 않습니다 (${error.message}). 로그: ${this.logs.join(' ').slice(-600)}`);
             }
             const reply = await response.json();
-            if (!response.ok) throw new Error(`재작성 요청 실패: ${reply.error?.message || response.status}. llama-server 로그를 확인하세요.`);
-            return rewriteResult(reply);
+            if (!response.ok) throw new Error(`llama-server 요청 실패: ${reply.error?.message || response.status}. llama-server 로그를 확인하세요.`);
+            return readReply(reply);
         } catch (error) {
             // The app's error handler hides 500 messages; 502 keeps the llama-server log tail visible.
             error.status ??= 502;

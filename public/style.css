@@ -122,3 +122,4 @@
 }
 .rewrite-box{margin-top:10px}.rewrite-row{display:flex;align-items:center;gap:10px}.rewrite-row .text-button{margin-left:0}#rewrite-message{font-size:9px;color:#78879d;line-height:1.7;margin-top:6px;overflow-wrap:anywhere}#rewrite-message.error{color:var(--accent)}
 @media(max-width:780px){.rewrite-box{grid-column:1/-1}}
+.region-actions{display:flex;gap:8px;flex-wrap:wrap}.region-controls #ground-message{color:#78879d;overflow-wrap:anywhere}.region-controls #ground-message:empty{display:none}.region-controls #ground-message.error{color:var(--accent)}

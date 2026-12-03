@@ -5,6 +5,27 @@ const load = url => new Promise((resolve, reject) => {
   image.src = url;
 });
 
+const MASK_SIDE = 1536;  // longest side of a mask canvas, same as the brush editor
+const BOX_PAD = 0.02;  // share of the photo added around each box so shadows and fittings fall inside (scripts/make_masks.py)
+
+/** Paints boxes on the 0-1000 grid into a mask in the brush editor's format. */
+export async function boxMask(main, boxes) {
+  const image = await load(main.url);
+  const scale = Math.min(1, MASK_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(image.naturalWidth * scale);
+  canvas.height = Math.round(image.naturalHeight * scale);
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#ff9b6f';
+  for (const { box: [x1, y1, x2, y2] } of boxes) {
+    const left = Math.max(0, (x1 / 1000 - BOX_PAD) * canvas.width), top = Math.max(0, (y1 / 1000 - BOX_PAD) * canvas.height);
+    const right = Math.min(canvas.width, (x2 / 1000 + BOX_PAD) * canvas.width), bottom = Math.min(canvas.height, (y2 / 1000 + BOX_PAD) * canvas.height);
+    context.fillRect(left, top, right - left, bottom - top);
+  }
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  return { blob, url: URL.createObjectURL(blob) };
+}
+
 export class MaskEditor {
   constructor(onApply) {
     this.dialog = document.querySelector('#mask-dialog');
@@ -65,7 +86,7 @@ export class MaskEditor {
 
   async open(main, mask) {
     const image = await load(main.url);
-    const scale = Math.min(1, 1536 / Math.max(image.naturalWidth, image.naturalHeight));
+    const scale = Math.min(1, MASK_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
     this.canvas.width = Math.round(image.naturalWidth * scale);
     this.canvas.height = Math.round(image.naturalHeight * scale);
     const display = Math.min((innerWidth - 90) / image.naturalWidth, Math.min(650, innerHeight * 0.6) / image.naturalHeight);

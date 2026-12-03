@@ -80,6 +80,15 @@ export async function createApp({ root, configPath, spawnEngine, spawnServer, sp
       finally { if (req.file) await fsp.rm(req.file.path, { force: true }).catch(() => {}); }
     });
   });
+  app.post('/api/ground', (req, res, next) => {
+    rewriteUpload(req, res, async error => {
+      try {
+        if (error) throw error;
+        res.json({ boxes: await rewriter.ground(req.file, req.body.prompt) });
+      } catch (issue) { next(issue); }
+      finally { if (req.file) await fsp.rm(req.file.path, { force: true }).catch(() => {}); }
+    });
+  });
   app.get('/api/state', (_req, res) => {
     const config = library.config();
     res.json({ models: library.items, backend: config.backend, engineReady: !!config.engine && fs.existsSync(config.engine), engine: engine.view(), analysis: analysis.view(), analysisHistory: analysis.list(), history: jobs.list(), activeJobId: jobs.active?.job.id || null, resources: resources.value });

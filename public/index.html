@@ -46,7 +46,7 @@
               <span class="upload-symbol" data-icon="upload"></span><strong>이미지를 여기에 놓으세요</strong><span>또는 클릭하여 파일 선택</span><small>PNG, JPG, WebP, BMP · 최대 20MB</small>
             </label>
             <div id="main-preview" class="selected-image" hidden></div>
-            <div class="region-controls"><label class="preserve-label"><input id="preserve-original" type="checkbox" checked>수정 영역만 편집 · 원본 보존</label><div class="region-buttons"><button type="button" class="button secondary small" id="edit-mask">수정 영역 지정</button><button type="button" class="text-button" id="remove-mask" hidden>선택 지우기</button></div><p id="mask-summary">메인 이미지를 선택한 뒤 수정할 영역을 칠해주세요.</p><small>지울 물체와 새 물체가 놓일 공간까지 포함하세요. 선택 영역은 최대 1536px에서 작업하고 최종 결과는 원본 크기로 저장합니다.</small></div>
+            <div class="region-controls"><label class="preserve-label"><input id="preserve-original" type="checkbox" checked>수정 영역만 편집 · 원본 보존</label><div class="region-buttons"><div class="region-actions"><button type="button" class="button secondary small" id="edit-mask">수정 영역 지정</button><button type="button" class="button secondary small" id="ground-mask">영역 자동 지정</button></div><button type="button" class="text-button" id="remove-mask" hidden>선택 지우기</button></div><p id="ground-message" role="status"></p><p id="mask-summary">메인 이미지를 선택한 뒤 수정할 영역을 칠해주세요.</p><small>지울 물체와 새 물체가 놓일 공간까지 포함하세요. 선택 영역은 최대 1536px에서 작업하고 최종 결과는 원본 크기로 저장합니다.</small></div>
             <div class="field-label">참고 이미지 <span class="optional">선택 · 최대 2장</span></div>
             <div class="reference-row" id="reference-row"></div>
             <input type="file" id="reference-file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden>

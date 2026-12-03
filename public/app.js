@@ -1,5 +1,5 @@
 import { imageSize } from './size-options.js';
-import { MaskEditor } from './mask-editor.js';
+import { MaskEditor, boxMask } from './mask-editor.js';
 import { setupSidebar } from './sidebar.js';
 import { setupTheme } from './theme.js';
 import { MODEL_PROFILES } from './model-profiles.js';
@@ -54,6 +54,7 @@ function renderMaskControls() {
   const profile = selectedProfile();
   $('.options-note').innerHTML = `EULER <i>·</i> CFG ${preserve ? profile.regionCfg : profile.cfg} <i>·</i> CPU OFFLOAD${profile.fixedSteps ? ' · TURBO 8 STEPS' : ''}`;
   $('#edit-mask').disabled = !state.main || !preserve;
+  $('#ground-mask').disabled = !state.main || !preserve || state.grounding;
   $('#remove-mask').hidden = !state.mask;
   $('#mask-summary').textContent = !preserve ? '전체 이미지 편집 모드입니다.' : !state.main ? '메인 이미지를 선택한 뒤 수정할 영역을 칠해주세요.' : state.mask ? `수정 영역 선택됨 · 선택 밖 원본 보존${state.main.width ? ` · 최종 ${state.main.width} × ${state.main.height}px` : ''}` : '지울 물체와 새 물체를 배치할 영역을 지정해주세요.';
 }
@@ -317,6 +318,7 @@ function resetEditor() {
   $('#main-file').value = ''; $('#reference-file').value = '';
   $('#prompt-count').textContent = '0 / 8,000'; $('#editor-message').textContent = '';
   state.originalPrompt = null; $('#restore-prompt').hidden = true;
+  groundMessage('');
   renderModels(); renderImages(); renderPreview();
 }
 
@@ -392,6 +394,8 @@ function rewriteMessage(text, error = false) {
   $('#rewrite-message').textContent = text;
   $('#rewrite-message').classList.toggle('error', error);
 }
+// A main image reused from history has no local file, only a server URL.
+async function mainImage() { return state.main.uploadFile || (await fetch(state.main.url)).blob(); }
 $('#rewrite-prompt').addEventListener('click', async () => {
   const prompt = $('#prompt').value.trim();
   if (!state.main) return rewriteMessage('먼저 메인 이미지를 선택하세요.', true);
@@ -401,8 +405,7 @@ $('#rewrite-prompt').addEventListener('click', async () => {
   rewriteMessage('재작성 모델을 띄우고 사진을 보는 중입니다. 보통 10초 안팎 걸립니다.');
   const started = Date.now();
   try {
-    // A main image reused from history has no local file, only a server URL.
-    const image = state.main.uploadFile || await (await fetch(state.main.url)).blob();
+    const image = await mainImage();
     const form = new FormData();
     form.append('prompt', prompt);
     form.append('image', image, state.main.originalName || 'image');
@@ -423,6 +426,35 @@ $('#restore-prompt').addEventListener('click', () => {
   state.originalPrompt = null;
   $('#restore-prompt').hidden = true;
   rewriteMessage('원문으로 되돌렸습니다.');
+});
+function groundMessage(text, error = false) {
+  $('#ground-message').textContent = text;
+  $('#ground-message').classList.toggle('error', error);
+}
+$('#ground-mask').addEventListener('click', async () => {
+  const prompt = $('#prompt').value.trim();
+  if (!prompt) return groundMessage('편집 프롬프트를 먼저 입력하세요.', true);
+  // The box experiments used the rewritten English request; Korean requests were never checked.
+  if (/[가-힣]/.test(prompt)) return groundMessage('먼저 "영어로 다시 쓰기"로 지시를 영어로 바꾼 뒤 누르세요.', true);
+  const button = $('#ground-mask');
+  state.grounding = true; button.disabled = true; button.textContent = '영역 찾는 중';
+  groundMessage('사진에서 지울 물체와 새 물체가 놓일 자리를 찾는 중입니다.');
+  const started = Date.now();
+  try {
+    const form = new FormData();
+    form.append('prompt', prompt);
+    form.append('image', await mainImage(), state.main.originalName || 'image');
+    const { boxes } = await api('/api/ground', { method: 'POST', body: form });
+    if (!boxes.length) return groundMessage('지울 물체나 놓을 자리를 찾지 못했습니다. "수정 영역 지정"에서 브러시로 칠하세요.', true);
+    const mask = await boxMask(state.main, boxes);
+    clearMask(); state.mask = mask;
+    groundMessage(`박스 ${boxes.length}개로 영역을 칠했습니다 (${Math.round((Date.now() - started) / 1000)}초): ${boxes.map(item => item.label).join(', ')}. 고치려면 "수정 영역 지정"을 누르세요.`);
+  } catch (error) {
+    groundMessage(error.message, true);
+  } finally {
+    state.grounding = false; button.textContent = '영역 자동 지정';
+    renderImages();
+  }
 });
 function applyProfileDefaults() {
   const profile = selectedProfile();

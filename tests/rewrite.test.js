@@ -7,8 +7,10 @@ import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 
+import sharp from 'sharp';
+
 import { createApp } from '../server/app.js';
-import { PromptRewriter, REWRITE_SYSTEM, rewriteRequest, rewriteResult } from '../server/rewrite.js';
+import { GROUND_SYSTEM, PromptRewriter, REWRITE_SYSTEM, groundRequest, groundResult, rewriteRequest, rewriteResult } from '../server/rewrite.js';
 
 const JPEG = Buffer.from([255, 216, 255, 224, 0, 16]);
 const PNG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
@@ -208,6 +210,28 @@ describe('PromptRewriter', () => {
   });
 });
 
+// The real app on a free port with only the rewrite server faked.
+async function startApp(name, spawnRewrite) {
+  const appRoot = path.join(root, name);
+  fs.mkdirSync(path.join(appRoot, 'models'), { recursive: true });
+  fs.mkdirSync(path.join(appRoot, 'runtime', 'analysis'), { recursive: true });
+  fs.writeFileSync(path.join(appRoot, 'runtime', 'analysis', 'llama-server'), '');
+  fs.writeFileSync(path.join(appRoot, 'models', 'Qwen3VL-8B-Instruct-Q4_K_M.gguf'), '');
+  fs.writeFileSync(path.join(appRoot, 'models', 'mmproj-Qwen3VL-8B-Instruct-F16.gguf'), '');
+  fs.writeFileSync(path.join(appRoot, 'config.json'), JSON.stringify({ rewriteGpu: '6' }));
+  const workspace = await createApp({ root: appRoot, configPath: path.join(appRoot, 'config.json'), spawnRewrite, monitor: false });
+  const server = workspace.app.listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  return { workspace, server, base: `http://127.0.0.1:${server.address().port}` };
+}
+
+async function emptyUploads(name) {
+  // The route deletes the upload in finally, right after the response is sent.
+  const uploads = path.join(root, name, 'data', 'uploads');
+  for (let i = 0; i < 20 && fs.readdirSync(uploads).length; i++) await new Promise(resolve => setTimeout(resolve, 50));
+  return fs.readdirSync(uploads);
+}
+
 describe('POST /api/rewrite', () => {
   let workspace;
   let server;
@@ -215,17 +239,7 @@ describe('POST /api/rewrite', () => {
   const fake = fakeSpawn();
 
   before(async () => {
-    const appRoot = path.join(root, 'app');
-    fs.mkdirSync(path.join(appRoot, 'models'), { recursive: true });
-    fs.mkdirSync(path.join(appRoot, 'runtime', 'analysis'), { recursive: true });
-    fs.writeFileSync(path.join(appRoot, 'runtime', 'analysis', 'llama-server'), '');
-    fs.writeFileSync(path.join(appRoot, 'models', 'Qwen3VL-8B-Instruct-Q4_K_M.gguf'), '');
-    fs.writeFileSync(path.join(appRoot, 'models', 'mmproj-Qwen3VL-8B-Instruct-F16.gguf'), '');
-    fs.writeFileSync(path.join(appRoot, 'config.json'), JSON.stringify({ rewriteGpu: '6' }));
-    workspace = await createApp({ root: appRoot, configPath: path.join(appRoot, 'config.json'), spawnRewrite: fake.spawnServer, monitor: false });
-    server = workspace.app.listen(0, '127.0.0.1');
-    await new Promise(resolve => server.once('listening', resolve));
-    base = `http://127.0.0.1:${server.address().port}`;
+    ({ workspace, server, base } = await startApp('app', fake.spawnServer));
   });
 
   after(async () => {
@@ -244,10 +258,7 @@ describe('POST /api/rewrite', () => {
     const response = await send(JPEG, '변기 지워줘');
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { prompt: 'Remove the toilet.' });
-    // The route deletes the upload in finally, right after the response is sent.
-    const uploads = path.join(root, 'app', 'data', 'uploads');
-    for (let i = 0; i < 20 && fs.readdirSync(uploads).length; i++) await new Promise(resolve => setTimeout(resolve, 50));
-    assert.deepEqual(fs.readdirSync(uploads), []);
+    assert.deepEqual(await emptyUploads('app'), []);
   });
 
   test('answers 400 with a message for a missing prompt or a non-image file', async () => {
@@ -257,5 +268,121 @@ describe('POST /api/rewrite', () => {
     const notImage = await send(Buffer.from('hello'), 'x');
     assert.equal(notImage.status, 400);
     assert.match((await notImage.json()).error, /이미지/);
+  });
+});
+
+const BOXES = '[{"label": "toilet", "bbox_2d": [400, 300, 600, 900]}, {"label": "add: flower bed", "bbox_2d": [380, 600, 640, 950]}]';
+const photoOf = (width, height) => sharp({ create: { width, height, channels: 3, background: '#808080' } }).jpeg().toBuffer();
+
+describe('groundRequest', () => {
+  test('shrinks a large photo to a 768 JPEG like the box experiments', async () => {
+    const body = await groundRequest(await photoOf(3000, 2000), 'Remove the toilet.');
+    assert.equal(body.messages[0].content, GROUND_SYSTEM);
+    const [image, text] = body.messages[1].content;
+    const sent = Buffer.from(image.image_url.url.replace('data:image/jpeg;base64,', ''), 'base64');
+    const meta = await sharp(sent).metadata();
+    assert.deepEqual([meta.format, meta.width, meta.height], ['jpeg', 768, 512]);
+    assert.equal(text.text, 'Remove the toilet.');
+    assert.equal(body.temperature, 0);
+  });
+
+  test('does not enlarge a small photo', async () => {
+    const body = await groundRequest(await photoOf(300, 200), 'x');
+    const sent = Buffer.from(body.messages[1].content[0].image_url.url.split(',')[1], 'base64');
+    assert.equal((await sharp(sent).metadata()).width, 300);
+  });
+
+  test('rejects files that are not images, and images it cannot decode', async () => {
+    await assert.rejects(groundRequest(Buffer.from('hello'), 'x'), { status: 400 });
+    await assert.rejects(groundRequest(JPEG, 'x'), { status: 400, message: /읽을 수 없습니다/ });
+  });
+});
+
+describe('groundResult', () => {
+  test('returns labels and boxes on the 0-1000 grid', () => {
+    assert.deepEqual(groundResult(completion(BOXES)), [
+      { label: 'toilet', box: [400, 300, 600, 900] },
+      { label: 'add: flower bed', box: [380, 600, 640, 950] },
+    ]);
+  });
+
+  test('reads a list wrapped in a code block', () => {
+    assert.equal(groundResult(completion('```json\n' + BOXES + '\n```')).length, 2);
+  });
+
+  test('clamps out-of-range values and drops malformed boxes', () => {
+    const reply = '[{"label": "a", "bbox_2d": [-5, 10, 1004, 990]}, {"label": "b", "bbox_2d": [10, 10, 5, 20]}, {"label": "c", "bbox_2d": [1, 2, 3]}, {"label": "d"}]';
+    assert.deepEqual(groundResult(completion(reply)), [{ label: 'a', box: [0, 10, 1000, 990] }]);
+  });
+
+  test('returns an empty list when the model found nothing', () => {
+    assert.deepEqual(groundResult(completion('[]')), []);
+  });
+
+  test('fails without a JSON list or when the output was cut', () => {
+    assert.throws(() => groundResult(completion('I cannot find it.')), /JSON 목록/);
+    assert.throws(() => groundResult(completion('[{"label": "toilet", "bbox_2d": [1, 2')), /JSON 목록/);
+    assert.throws(() => groundResult(completion('[{"label"', 'length')), /256토큰/);
+  });
+});
+
+describe('PromptRewriter.ground', () => {
+  let picture;
+  before(async () => {
+    picture = path.join(root, 'picture.jpg');
+    fs.writeFileSync(picture, await photoOf(1200, 800));
+  });
+
+  test('shares one llama-server with rewrite', async t => {
+    const fake = fakeSpawn({ reply: completion(BOXES) });
+    const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    t.after(() => rewriter.close());
+    await rewriter.rewrite({ path: picture }, '변기 지워줘');
+    const boxes = await rewriter.ground({ path: picture }, 'Remove the toilet.');
+    assert.equal(boxes.length, 2);
+    assert.equal(fake.calls.length, 1);
+    assert.deepEqual(fake.calls[0].bodies.map(body => body.messages[0].content), [REWRITE_SYSTEM, GROUND_SYSTEM]);
+  });
+
+  test('refuses boxes while a rewrite is running', async t => {
+    const fake = fakeSpawn({ health: [503, 503, 200], reply: completion(BOXES) });
+    const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    t.after(() => rewriter.close());
+    const first = rewriter.rewrite({ path: picture }, 'x');
+    await assert.rejects(rewriter.ground({ path: picture }, 'y'), { status: 409 });
+    await first;
+  });
+
+  test('reports a reply without boxes as 502', async t => {
+    const fake = fakeSpawn({ reply: completion('No objects.') });
+    const rewriter = new PromptRewriter(root, fakeLibrary(root), fake.spawnServer);
+    t.after(() => rewriter.close());
+    await assert.rejects(rewriter.ground({ path: picture }, 'x'), { status: 502, message: /JSON 목록/ });
+  });
+});
+
+describe('POST /api/ground', () => {
+  let workspace;
+  let server;
+  let base;
+  const fake = fakeSpawn({ reply: completion(BOXES) });
+
+  before(async () => {
+    ({ workspace, server, base } = await startApp('ground-app', fake.spawnServer));
+  });
+
+  after(async () => {
+    workspace.close();
+    await new Promise(resolve => server.close(resolve));
+  });
+
+  test('returns the boxes and removes the upload', async () => {
+    const form = new FormData();
+    form.append('image', new Blob([await photoOf(640, 480)]), 'photo.jpg');
+    form.append('prompt', 'Remove the toilet.');
+    const response = await fetch(`${base}/api/ground`, { method: 'POST', body: form });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).boxes[0].label, 'toilet');
+    assert.deepEqual(await emptyUploads('ground-app'), []);
   });
 });
